@@ -15,26 +15,38 @@ const t = useTranslations(locale);
       </div>
     </div>
 
-    <a
-      class="hero__stage"
-      href={locale === 'es' ? '/proyectos/pseudo-riemannian-gnn/' : '/en/projects/pseudo-riemannian-gnn/'}
-      aria-label={locale === 'es' ? 'Explorar mi TFG: geometría y redes neuronales para grafos' : 'Explore my thesis: geometry and graph neural networks'}
-    >
-      <ResearchPreview wide locale={locale} />
-    </a>
+    <div class="hero__stage">
+      <ResearchPreview
+        wide
+        locale={locale}
+        href={locale === 'es' ? '/proyectos/pseudo-riemannian-gnn/' : '/en/projects/pseudo-riemannian-gnn/'}
+      />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
+    isolation: isolate;
     margin-top: -4.5rem;
     padding-top: calc(4.5rem + clamp(1.75rem, 4vw, 3.25rem));
     padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
     background:
-      radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--bg-inset) 65%, transparent) 0%, var(--bg) 55%);
+      var(--hero-glow),
+      linear-gradient(to bottom, color-mix(in srgb, var(--bg-inset) 55%, transparent) 0%, var(--bg) 58%);
     overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--hero-pattern);
+    background-size: var(--hero-pattern-size);
+    mask-image: radial-gradient(ellipse 80% 68% at 50% 12%, #000 18%, transparent 86%);
+    pointer-events: none;
   }
 
   .hero__inner {
@@ -112,6 +124,25 @@ const t = useTranslations(locale);
 
     .hero__stage {
       animation: hero-enter 560ms var(--ease-out) 120ms both;
+    }
+
+    @supports (animation-timeline: view()) {
+      @keyframes hero-stage-drift {
+        from {
+          transform: translateY(0) scale(1);
+        }
+        to {
+          transform: translateY(-10px) scale(1.012);
+        }
+      }
+
+      .hero__stage {
+        animation:
+          hero-enter 560ms var(--ease-out) 120ms both,
+          hero-stage-drift linear both;
+        animation-timeline: auto, view();
+        animation-range: normal, exit 0% exit 100%;
+      }
     }
   }
 

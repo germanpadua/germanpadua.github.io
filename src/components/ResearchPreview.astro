@@ -1,6 +1,6 @@
 ---
 import experiments from '../../public/data/research/gnn.json';
-const { compact = false, wide = false, locale = 'es' } = Astro.props;
+const { compact = false, wide = false, locale = 'es', href } = Astro.props;
 const experiment = experiments[0]!;
 const colors = ['#3981b9', '#cb725a', '#8981c6', '#4e9f86', '#c59740', '#ca719d', '#677c92', '#87a456'];
 const points = experiment.comparison;
@@ -22,37 +22,59 @@ const offsetX = (vbWidth - spanX * (wide ? scaleX * 0.82 : scale)) / 2;
 const drawScaleX = wide ? scaleX * 0.82 : scale;
 const drawScaleY = wide ? scaleY : scale;
 const stride = wide ? 2 : 3;
+const svgLabel =
+  locale === 'es'
+    ? 'Proyección 2D de representaciones de nodos del dataset Photo, QGCN. El color indica la clase.'
+    : '2D projection of node representations from the Photo dataset, QGCN. Colour indicates class.';
 ---
 <figure class:list={['research-preview', { 'research-preview--compact': compact, 'research-preview--wide': wide }]}>
-  <svg
-    viewBox={`0 0 ${vbWidth} ${vbHeight}`}
-    role="img"
-    aria-label={
-      locale === 'es'
-        ? 'Proyección 2D de representaciones de nodos del dataset Photo, QGCN. El color indica la clase.'
-        : '2D projection of node representations from the Photo dataset, QGCN. Colour indicates class.'
-    }
-  >
-    {wide && (
-      <g class="research-preview__axes" aria-hidden="true">
-        <line x1={padX} y1={vbHeight / 2} x2={vbWidth - padX} y2={vbHeight / 2} />
-        <line x1={vbWidth / 2} y1={padY} x2={vbWidth / 2} y2={vbHeight - padY} />
-        <line x1={padX} y1={padY + (vbHeight - padY * 2) * 0.25} x2={vbWidth - padX} y2={padY + (vbHeight - padY * 2) * 0.25} />
-        <line x1={padX} y1={padY + (vbHeight - padY * 2) * 0.75} x2={vbWidth - padX} y2={padY + (vbHeight - padY * 2) * 0.75} />
-      </g>
-    )}
-    {points
-      .filter((_, i) => i % stride === 0)
-      .map((p, i) => (
-        <circle
-          cx={(offsetX + (p[0]! - minX) * drawScaleX).toFixed(1)}
-          cy={(vbHeight - padY - (p[1]! - minY) * drawScaleY).toFixed(1)}
-          r={wide ? '3.1' : '2.2'}
-          fill={colors[(experiment.labels[i * stride] ?? 0) % colors.length]}
-          opacity={wide ? '.82' : '.76'}
-        />
-      ))}
-  </svg>
+  {href ? (
+    <a class="research-preview__canvas-link" href={href} aria-label={locale === 'es' ? 'Explorar mi TFG: geometría y redes neuronales para grafos' : 'Explore my thesis: geometry and graph neural networks'}>
+      <svg viewBox={`0 0 ${vbWidth} ${vbHeight}`} role="img" aria-label={svgLabel}>
+        {wide && (
+          <g class="research-preview__axes" aria-hidden="true">
+            <line x1={padX} y1={vbHeight / 2} x2={vbWidth - padX} y2={vbHeight / 2} />
+            <line x1={vbWidth / 2} y1={padY} x2={vbWidth / 2} y2={vbHeight - padY} />
+            <line x1={padX} y1={padY + (vbHeight - padY * 2) * 0.25} x2={vbWidth - padX} y2={padY + (vbHeight - padY * 2) * 0.25} />
+            <line x1={padX} y1={padY + (vbHeight - padY * 2) * 0.75} x2={vbWidth - padX} y2={padY + (vbHeight - padY * 2) * 0.75} />
+          </g>
+        )}
+        {points
+          .filter((_, i) => i % stride === 0)
+          .map((p, i) => {
+            const c = (experiment.labels[i * stride] ?? 0) % colors.length;
+            return (
+              <circle
+                data-c={c}
+                cx={(offsetX + (p[0]! - minX) * drawScaleX).toFixed(1)}
+                cy={(vbHeight - padY - (p[1]! - minY) * drawScaleY).toFixed(1)}
+                r={wide ? '3.1' : '2.2'}
+                fill={colors[c]}
+                opacity={wide ? '.82' : '.76'}
+              />
+            );
+          })}
+      </svg>
+    </a>
+  ) : (
+    <svg viewBox={`0 0 ${vbWidth} ${vbHeight}`} role="img" aria-label={svgLabel}>
+      {points
+        .filter((_, i) => i % stride === 0)
+        .map((p, i) => {
+          const c = (experiment.labels[i * stride] ?? 0) % colors.length;
+          return (
+            <circle
+              data-c={c}
+              cx={(offsetX + (p[0]! - minX) * drawScaleX).toFixed(1)}
+              cy={(vbHeight - padY - (p[1]! - minY) * drawScaleY).toFixed(1)}
+              r="2.2"
+              fill={colors[c]}
+              opacity=".76"
+            />
+          );
+        })}
+    </svg>
+  )}
   <figcaption>
     <span class="research-preview__lead">
       {wide
@@ -61,15 +83,22 @@ const stride = wide ? 2 : 3;
           : 'Geometry and graph neural networks · Photo (QGCN)'
         : 'Photo · QGCN'}
     </span>
-    <span class="research-preview__meta">
-      {wide
-        ? locale === 'es'
-          ? 'Explorar investigación →'
-          : 'Explore research →'
-        : locale === 'es'
-          ? 'Proyección 2D'
-          : '2D projection'}
-    </span>
+    {wide && (
+      <span class="research-preview__clusters" aria-hidden="true" title={locale === 'es' ? 'Pasa el cursor para aislar cada clase' : 'Hover to isolate each class'}>
+        {colors.map((color, c) => (
+          <span class="research-preview__dot" data-c={c} style={`--dot-color:${color}`} />
+        ))}
+      </span>
+    )}
+    {href ? (
+      <a class="research-preview__meta research-preview__link" href={href}>
+        {locale === 'es' ? 'Explorar investigación →' : 'Explore research →'}
+      </a>
+    ) : (
+      <span class="research-preview__meta">
+        {locale === 'es' ? 'Proyección 2D' : '2D projection'}
+      </span>
+    )}
   </figcaption>
 </figure>
 
@@ -82,10 +111,19 @@ const stride = wide ? 2 : 3;
     overflow: hidden;
   }
 
+  .research-preview__canvas-link {
+    display: block;
+    text-decoration: none;
+  }
+
   .research-preview svg {
     width: 100%;
     height: auto;
     padding: 0.75rem;
+  }
+
+  .research-preview circle {
+    transition: opacity var(--dur-fast) var(--ease-out);
   }
 
   .research-preview__axes line {
@@ -99,8 +137,8 @@ const stride = wide ? 2 : 3;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem 1rem;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
     padding: 0.9rem 1.35rem;
     border-top: var(--rule) var(--border-style) var(--border);
     font-size: var(--text-sm);
@@ -111,21 +149,81 @@ const stride = wide ? 2 : 3;
     font-weight: 500;
   }
 
+  .research-preview__clusters {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline: auto;
+  }
+
+  .research-preview__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--dot-color);
+    opacity: 0.85;
+    cursor: crosshair;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .research-preview__dot:hover {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+
+  .research-preview--wide:has(.research-preview__dot[data-c="0"]:hover) circle:not([data-c="0"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="1"]:hover) circle:not([data-c="1"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="2"]:hover) circle:not([data-c="2"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="3"]:hover) circle:not([data-c="3"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="4"]:hover) circle:not([data-c="4"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="5"]:hover) circle:not([data-c="5"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="6"]:hover) circle:not([data-c="6"]),
+  .research-preview--wide:has(.research-preview__dot[data-c="7"]:hover) circle:not([data-c="7"]) {
+    opacity: 0.1;
+  }
+
+  .research-preview--wide:has(.research-preview__dot[data-c="0"]:hover) circle[data-c="0"],
+  .research-preview--wide:has(.research-preview__dot[data-c="1"]:hover) circle[data-c="1"],
+  .research-preview--wide:has(.research-preview__dot[data-c="2"]:hover) circle[data-c="2"],
+  .research-preview--wide:has(.research-preview__dot[data-c="3"]:hover) circle[data-c="3"],
+  .research-preview--wide:has(.research-preview__dot[data-c="4"]:hover) circle[data-c="4"],
+  .research-preview--wide:has(.research-preview__dot[data-c="5"]:hover) circle[data-c="5"],
+  .research-preview--wide:has(.research-preview__dot[data-c="6"]:hover) circle[data-c="6"],
+  .research-preview--wide:has(.research-preview__dot[data-c="7"]:hover) circle[data-c="7"] {
+    opacity: 1;
+  }
+
   .research-preview__meta {
     color: var(--fg-muted);
+  }
+
+  .research-preview__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .research-preview__link:hover {
+    text-decoration: underline;
   }
 
   .research-preview--wide {
     box-shadow: var(--shadow-sm);
   }
 
-  .research-preview--wide .research-preview__meta {
-    color: var(--accent);
-    font-weight: 500;
-  }
-
   .research-preview--compact {
     border: none;
     border-radius: 0;
+  }
+
+  @media (hover: none) {
+    .research-preview__clusters {
+      display: none;
+    }
   }
 </style>

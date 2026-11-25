@@ -1,16 +1,32 @@
 ---
 /**
- * Social preview card.
+ * Social preview card (1200x630).
  *
- * Not a real page: it exists so `scripts/make-og-image.mjs` can screenshot it at
- * exactly 1200x630 with the site's real fonts, instead of hand-drawing a PNG or
- * rasterising text through an SVG engine that lacks the project typefaces.
- *
- * Sizes are in pixels, not the fluid scale, because the output size is fixed.
+ * Mirrors the monumental editorial hero and panoramic QGCN embedding stage so
+ * shared links match the live portfolio's exact identity and self-hosted fonts.
  */
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { identity } from '../i18n/ui';
+import experiments from '../../public/data/research/gnn.json';
 
+const experiment = experiments[0]!;
+const colors = ['#3981b9', '#cb725a', '#8981c6', '#4e9f86', '#c59740', '#ca719d', '#677c92', '#87a456'];
+const points = experiment.comparison;
+const xs = points.map((p) => p[0]!);
+const ys = points.map((p) => p[1]!);
+const minX = Math.min(...xs);
+const minY = Math.min(...ys);
+const spanX = Math.max(...xs) - minX;
+const spanY = Math.max(...ys) - minY;
+
+const vbW = 1056;
+const vbH = 220;
+const padX = 56;
+const padY = 20;
+const drawScaleX = ((vbW - padX * 2) / spanX) * 0.84;
+const drawScaleY = (vbH - padY * 2) / spanY;
+const offsetX = (vbW - spanX * drawScaleX) / 2;
 ---
 
 <html lang="es" data-theme="atlas">
@@ -18,22 +34,42 @@ import { identity } from '../i18n/ui';
     <meta charset="utf-8" />
     <meta name="robots" content="noindex, nofollow" />
     <title>OG card</title>
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
   </head>
   <body class="og">
-    <div class="og__grid" aria-hidden="true"></div>
-
     <header class="og__head">
-      <span class="og__mark" aria-hidden="true"></span>
-      <span class="og__eyebrow">Matemáticas · Ingeniería · Ciencia de datos</span>
+      <span class="og__brand">{identity.name}</span>
+      <span class="og__url">{identity.site.replace('https://', '')}</span>
     </header>
 
     <div class="og__body">
-      <h1 class="og__name">{identity.name}</h1>
-      <p class="og__claim">IA, matemáticas, datos y curiosidad.</p>
-      <p class="og__url">{identity.site.replace('https://', '')}</p>
+      <h1 class="og__claim">IA, matemáticas, datos y curiosidad.</h1>
+      <p class="og__support">
+        Matemático, ingeniero informático y científico de datos. Modelos de riesgo de crédito,
+        geometría sobre grafos y sistemas de IA.
+      </p>
     </div>
 
-    <footer class="og__stats"><p>Aprendizaje automático · Ingeniería de IA · Visualización</p></footer>
+    <figure class="og__stage">
+      <svg viewBox={`0 0 ${vbW} ${vbH}`} aria-hidden="true">
+        <g class="og__axes">
+          <line x1={padX} y1={vbH / 2} x2={vbW - padX} y2={vbH / 2} />
+          <line x1={vbW / 2} y1={padY} x2={vbW / 2} y2={vbH - padY} />
+        </g>
+        {points
+          .filter((_, i) => i % 2 === 0)
+          .map((p, i) => (
+            <circle
+              cx={(offsetX + (p[0]! - minX) * drawScaleX).toFixed(1)}
+              cy={(vbH - padY - (p[1]! - minY) * drawScaleY).toFixed(1)}
+              r="3.4"
+              fill={colors[(experiment.labels[i * 2] ?? 0) % colors.length]}
+              opacity="0.85"
+            />
+          ))}
+      </svg>
+    </figure>
   </body>
 </html>
 
@@ -52,124 +88,79 @@ import { identity } from '../i18n/ui';
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 64px 72px;
-    background-color: var(--bg);
+    padding: 46px 72px 50px;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
+      var(--bg);
     color: var(--fg);
   }
 
-  .og__grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.9;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 80% at 20% 0%, #000 10%, transparent 75%);
-  }
-
   .og__head {
-    position: relative;
     display: flex;
-    align-items: center;
-    gap: 18px;
+    align-items: baseline;
+    justify-content: space-between;
   }
 
-  .og__mark {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    background-color: var(--bg-inset);
-    flex: none;
+  .og__brand {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--fg-strong);
   }
 
-  .og__mark::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 9px;
-    width: 3px;
-    height: 24px;
-    transform: translateX(-50%);
-    background-color: var(--accent);
-  }
-
-  .og__mark::after {
-    content: "";
-    position: absolute;
-    top: 9px;
-    right: 9px;
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background-color: var(--accent-2);
-  }
-
-  .og__eyebrow {
-    font-family: var(--font-code);
-    font-size: 17px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
+  .og__url {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
   }
 
   .og__body {
-    position: relative;
-  }
-
-  .og__name {
-    font-family: var(--font-serif);
-    font-size: 118px;
-    line-height: 0.98;
-    letter-spacing: -0.032em;
-    font-weight: 500;
-    color: var(--fg-strong);
-    margin: 0 0 22px;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 16px;
   }
 
   .og__claim {
     font-family: var(--font-serif);
-    font-size: 34px;
-    line-height: 1.28;
-    color: var(--fg);
-    max-width: 880px;
+    font-size: 74px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--fg-strong);
+    max-width: 17ch;
     margin: 0;
   }
 
-  .og__url {
-    font-family: var(--font-code);
+  .og__support {
+    font-family: var(--font-sans);
     font-size: 20px;
-    color: var(--accent);
-    margin: 26px 0 0;
-  }
-
-  .og__stats {
-    position: relative;
-    display: flex;
-    gap: 56px;
-    padding-top: 26px;
-    border-top: 1px solid var(--border);
-  }
-
-  .og__stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .og__stat-value {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    color: var(--fg-strong);
-    line-height: 1;
-  }
-
-  .og__stat-label {
-    font-family: var(--font-code);
-    font-size: 14px;
+    line-height: 1.45;
     color: var(--fg-muted);
-    letter-spacing: 0.02em;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .og__stage {
+    margin: 0;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .og__stage svg {
+    display: block;
+    width: 100%;
+    height: 205px;
+  }
+
+  .og__axes line {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
   }
 </style>

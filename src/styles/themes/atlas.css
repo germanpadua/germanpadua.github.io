@@ -53,6 +53,12 @@
   --grid-size: 3.5rem;
   --ornament-opacity: 1;
 
+  --hero-glow: radial-gradient(ellipse 78% 55% at 50% 0%, rgba(11, 110, 140, 0.11), transparent 72%);
+  --hero-pattern:
+    linear-gradient(to right, rgba(16, 20, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 20, 26, 0.04) 1px, transparent 1px);
+  --hero-pattern-size: 3rem 3rem;
+
   --font-display: var(--font-serif);
   --radius-sm: 6px;
   --radius-md: 10px;
