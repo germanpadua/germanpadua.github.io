@@ -103,8 +103,8 @@ async function content(page, locale, label) {
     softMetrics: document.querySelectorAll('.metric--soft').length,
   }));
 
-  check(stats.plates === 6, `${label}: 6 featured projects`, `got ${stats.plates}`);
-  check(stats.cards === 9, `${label}: 9 supporting projects`, `got ${stats.cards}`);
+  check(stats.plates === 3, `${label}: 3 featured projects`, `got ${stats.plates}`);
+  check(stats.cards === 13, `${label}: 13 supporting projects`, `got ${stats.cards}`);
   check(stats.highlights === 3, `${label}: 3 highlight cards`, `got ${stats.highlights}`);
   check(stats.roles === 3, `${label}: 3 experience roles`, `got ${stats.roles}`);
   check(stats.degrees === 2, `${label}: 2 degrees`, `got ${stats.degrees}`);
@@ -120,12 +120,6 @@ async function caseStudy(page, baseUrl) {
     h1: document.querySelector('h1')?.textContent?.trim() ?? null,
     metrics: document.querySelectorAll('.case__metric-list li').length,
     limits: document.querySelectorAll('.case__limits li').length,
-    // The schema forbids a repository link on a case study: it would 404.
-    /*
-     * Scoped to the case study article, not the whole page: the footer links to
-     * GitHub as a contact channel, which is not a repository link for the project
-     * and is not what this assertion is about.
-     */
     externalRepoLinks: [
       ...document.querySelectorAll('article.case a[href*="github.com"]'),
     ].map((a) => a.href),
@@ -137,8 +131,8 @@ async function caseStudy(page, baseUrl) {
   check(data.metrics === 0, 'case study: no decorative metrics', `got ${data.metrics}`);
   check(data.limits >= 2, 'case study: limits block rendered', `got ${data.limits}`);
   check(
-    data.externalRepoLinks.length === 0,
-    'case study: no repository link on a private project',
+    data.externalRepoLinks.includes('https://github.com/germanpadua/telemetry-sentinel'),
+    'case study: public repository linked',
     JSON.stringify(data.externalRepoLinks),
   );
   check(

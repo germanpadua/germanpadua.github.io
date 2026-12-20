@@ -1,172 +1,114 @@
 ---
-import { useTranslations, type Locale } from '../i18n/ui';
 import ResearchPreview from './ResearchPreview.astro';
-interface Props { locale: Locale; primaryHref: string; secondaryHref?: string }
+import TelemetryPreview from './TelemetryPreview.astro';
+import { Image } from 'astro:assets';
+import before from '../assets/projects/tiny-madrid-before.webp';
+import after from '../assets/projects/tiny-madrid-after.webp';
+import { projectPath } from '../lib/content';
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props { locale: Locale; primaryHref: string }
 const { locale, primaryHref } = Astro.props;
+const es = locale === 'es';
 const t = useTranslations(locale);
 ---
 <section id="top" class="hero">
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      <h1 class="hero__title">{t.hero.headline}</h1>
-      <p class="hero__support">{t.hero.support}</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href={primaryHref}>{t.hero.primaryAction}</a>
-      </div>
+  <div class="spread">
+    <div class="intro">
+      <h1>Germán <br/>Padua</h1>
+      <p>{t.hero.support}</p>
+      <div class="entries"><a class="explore" href={primaryHref}>{t.hero.primaryAction} <span aria-hidden="true">↓</span></a> <a class="city-entry" href={es ? "/ciudad/" : "/en/city/"}>{es ? "Recorrer la ciudad" : "Explore the city"} ↗</a></div>
     </div>
-
-    <div class="hero__stage">
-      <ResearchPreview
-        wide
-        locale={locale}
-        href={locale === 'es' ? '/proyectos/pseudo-riemannian-gnn/' : '/en/projects/pseudo-riemannian-gnn/'}
-      />
+    <div class="exhibits">
+      <fieldset class="selector">
+        <legend class="sr-only">{es ? 'Proyecto en portada' : 'Featured project'}</legend>
+        {['Tiny Madrid', 'Telemetry Sentinel', es ? 'Grafos' : 'Graphs'].map((name, i) =>
+          <label><input type="radio" name="exhibit" value={i} checked={i === 0} /><span>{name}</span></label>
+        )}
+      </fieldset>
+    <figure class="exhibit madrid">
+      <div class="comparison">
+        <Image src={after} widths={[600,960,1440]} sizes="(max-width: 800px) 100vw, 60vw" alt={es ? 'La Puerta del Sol ilustrada con un mercadillo navideño' : 'Puerta del Sol illustrated with a Christmas market'} loading="eager" fetchpriority="high" />
+        <Image class="original" src={before} widths={[600,960,1440]} sizes="(max-width: 800px) 100vw, 60vw" alt={es ? 'La plaza antes de añadir las casetas' : 'The square before the market stalls were added'} loading="eager" />
+        <span class="divider" aria-hidden="true"><b>↔</b></span>
+        <input hidden type="range" min="0" max="100" value="34" aria-label={es ? 'Comparar la plaza original con el mercadillo' : 'Compare the original square with the Christmas market'} />
+      </div>
+      <figcaption>
+        <div><strong>Tiny Madrid</strong>
+        <p>{es ? 'Puerta del Sol, antes y después de pedir un mercadillo de Navidad.' : 'Puerta del Sol, before and after a request for a Christmas market.'}</p></div>
+        <a href={projectPath(locale, 'tiny-madrid')}>{es ? 'Cómo lo hice' : 'How I built it'} <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+    <figure class="exhibit telemetry">
+      <div class="chart"><TelemetryPreview locale={locale} /></div>
+      <figcaption><div><strong>{es ? 'Una vuelta de Leclerc' : 'A lap with Leclerc'}</strong>
+      <p>{es ? 'Baréin, vuelta 40. El punto naranja marca dónde saltó la alerta de velocidad.' : 'Bahrain, lap 40. The orange dot marks the speed alert.'}</p></div>
+      <a href={projectPath(locale,'telemetry-sentinel')}>{es ? 'Ver el análisis' : 'See analysis'} ↗</a></figcaption>
+    </figure>
+    <figure class="exhibit graphs">
+      <div class="chart"><ResearchPreview locale={locale} compact /></div>
+      <figcaption><div><strong>{es ? 'La geometría de un grafo' : 'The geometry of a graph'}</strong>
+      <p>{es ? 'Cada punto es un nodo de Photo. El color indica su clase.' : 'Each point is a node in Photo. Colour indicates its class.'}</p></div>
+      <a href={projectPath(locale,'pseudo-riemannian-gnn')+'#explorer'}>{es ? 'Explorar datos' : 'Explore data'} ↗</a></figcaption>
+    </figure>
     </div>
   </div>
 </section>
-
+<script is:inline>
+  for (const slider of document.querySelectorAll('.comparison input[hidden]')) {
+    slider.hidden = false;
+    slider.parentElement.classList.add('interactive');
+    const sync = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
+    slider.addEventListener('input', sync);
+    sync();
+  }
+</script>
 <style>
-  .hero {
-    position: relative;
-    isolation: isolate;
-    margin-top: -4.5rem;
-    padding-top: calc(4.5rem + clamp(1.75rem, 4vw, 3.25rem));
-    padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
-    background:
-      var(--hero-glow),
-      linear-gradient(to bottom, color-mix(in srgb, var(--bg-inset) 55%, transparent) 0%, var(--bg) 58%);
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: var(--hero-pattern);
-    background-size: var(--hero-pattern-size);
-    mask-image: radial-gradient(ellipse 80% 68% at 50% 12%, #000 18%, transparent 86%);
-    pointer-events: none;
-  }
-
-  .hero__inner {
-    display: grid;
-    gap: clamp(1.75rem, 3.2vw, 2.75rem);
-    justify-items: center;
-  }
-
-  .hero__copy {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: var(--space-s);
-    max-width: 64rem;
-    width: 100%;
-  }
-
-  .hero__title {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 6.8vw, 6.2rem);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    font-weight: 500;
-    color: var(--fg-strong);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-
-  .hero__support {
-    font-size: var(--text-body);
-    color: var(--fg-muted);
-    max-width: 50ch;
-    line-height: var(--leading-normal);
-  }
-
-  .hero__actions {
-    margin-top: var(--space-3xs);
-  }
-
-  .hero__stage {
-    display: block;
-    width: 100%;
-    text-decoration: none;
-    border-radius: var(--radius-lg);
-    transition:
-      transform var(--dur) var(--ease-out),
-      box-shadow var(--dur) var(--ease-out);
-  }
-
-  .hero__stage:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-  }
-
-  @keyframes hero-enter {
-    from {
-      opacity: 0.01;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__title {
-      animation: hero-enter 420ms var(--ease-out) both;
-    }
-
-    .hero__support,
-    .hero__actions {
-      animation: hero-enter 480ms var(--ease-out) 60ms both;
-    }
-
-    .hero__stage {
-      animation: hero-enter 560ms var(--ease-out) 120ms both;
-    }
-
-    @supports (animation-timeline: view()) {
-      @keyframes hero-stage-drift {
-        from {
-          transform: translateY(0) scale(1);
-        }
-        to {
-          transform: translateY(-10px) scale(1.012);
-        }
-      }
-
-      .hero__stage {
-        animation:
-          hero-enter 560ms var(--ease-out) 120ms both,
-          hero-stage-drift linear both;
-        animation-timeline: auto, view();
-        animation-range: normal, exit 0% exit 100%;
-      }
-    }
-  }
-
-  @media (max-width: 75rem) {
-    .hero {
-      margin-top: -6.5rem;
-      padding-top: calc(6.5rem + clamp(1.5rem, 4vw, 2.75rem));
-    }
-  }
-
-  @media (max-width: 48rem) {
-    .hero {
-      margin-top: -6.25rem;
-      padding-top: calc(6.25rem + 1.5rem);
-    }
-
-    .hero__copy {
-      justify-items: start;
-      text-align: left;
-    }
-
-    .hero__title {
-      font-size: clamp(2.65rem, 11vw, 3.6rem);
-      max-width: 14ch;
-    }
+  .hero { background:var(--poster,#24264e); color:white; }
+  .spread { max-width:100rem; margin:auto; display:grid; grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr); }
+  .intro { padding:clamp(2rem,4.6vw,5rem); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+  h1 { font-family:var(--font-sans); font-size:clamp(4rem,8.7vw,9rem); font-weight:800; letter-spacing:-.08em; line-height:.83; margin:0; color:white; }
+  .intro p { max-width:37ch; margin:2rem 0 1.5rem; color:white; font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.55; }
+  .entries { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+  .city-entry { color:white; padding:.45rem 0; text-underline-offset:.25em; }
+  .explore { background:#ffdf71; color:#201b2d; display:inline-flex; align-items:center; gap:1.5rem; padding:.7rem 1rem; text-decoration:none; font-weight:700; border-radius:2rem; }
+  .explore:hover { background:white; color:#201b2d; }
+  .exhibits { display:grid; grid-template-rows:auto 1fr; min-width:0; background:#14162d; }
+  .selector { border:0; padding:0; margin:0; display:flex; background:#14162d; }
+  .selector label { position:relative; flex:1; text-align:center; }
+  .selector input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .selector span { display:block; padding:.85rem .25rem; font-size:clamp(.78rem,1.3vw,1rem); line-height:1.2; color:white; }
+  .selector input:checked + span { background:#ffdf71; color:#201b2d; font-weight:700; }
+  .selector input:focus-visible + span { outline:3px solid #ec68c4; outline-offset:-4px; }
+  .exhibit { display:none; }
+  .exhibits:has([value="0"]:checked) .madrid,
+  .exhibits:has([value="1"]:checked) .telemetry,
+  .exhibits:has([value="2"]:checked) .graphs { display:grid; }
+  .chart { min-height:0; height:clamp(22rem,31vw,36rem); overflow:hidden; background:var(--bg-raised); color:var(--fg); }
+  .chart > :global(figure) { height:100%; }
+  .hero:has([value="1"]:checked) { background:#6b2742; }
+  .hero:has([value="2"]:checked) { background:#344c49; }
+  figure { margin:0; grid-template-rows:minmax(0,1fr) auto; background:#14162d; }
+  .comparison { position:relative; isolation:isolate; min-height:clamp(22rem,31vw,36rem); overflow:hidden; }
+  .comparison img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .original,.divider { display:none; }
+  .interactive .original { display:block; clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+  .interactive .divider { display:grid; place-items:center; position:absolute; left:var(--split); top:0; bottom:0; width:2px; background:white; }
+  .divider b { position:absolute; display:grid; place-items:center; width:3rem; height:3rem; border-radius:50%; background:#ffdf71; color:#201b2d; font:700 1.55rem/1 var(--font-sans); box-shadow:0 2px 8px #0005; }
+  .comparison input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:ew-resize; }
+  .comparison:focus-within { outline:4px solid #ffdf71; outline-offset:-4px; z-index:1; }
+  figcaption { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1rem,2.4vw,2.5rem); color:white; }
+  figcaption strong { color:white; font:700 clamp(1.3rem,2.2vw,2rem)/1.1 var(--font-sans); letter-spacing:-.04em; }
+  figcaption p { font-size:.875rem; line-height:1.4; margin:.4rem 0 0; color:#d5d6e2; }
+  figcaption a { flex:none; color:white; font-size:.9rem; padding:.4rem 0; text-underline-offset:.25em; }
+  figcaption a:hover { color:#ffdf71; }
+  @media(max-width:50rem) {
+    .spread { grid-template-columns:1fr; }
+    .intro { padding:2rem var(--gutter); }
+    h1 { font-size:clamp(2.9rem,11vw,5.5rem); }
+    h1 br { display:none; }
+    .intro p { max-width:55ch; margin:1.1rem 0; }
+    .comparison, .chart { height:auto; min-height:0; aspect-ratio:1.58; }
+    figcaption { padding:1rem var(--gutter); }
   }
 </style>

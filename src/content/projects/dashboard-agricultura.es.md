@@ -32,11 +32,10 @@ images:
   caption: Vista ilustrativa basada en el proyecto.
 metrics: []
 highlights:
-- '"El dashboard traduce índices espectrales a lenguaje de agricultor. No enseña el NDVI crudo, enseña si la parcela va peor o mejor que los últimos años y en qué zona concreta."'
-- 'Cruza cuatro fuentes que no hablan entre ellas: imágenes de satélite, previsión meteorológica, una estación de campo y observaciones del propio agricultor enviadas desde el móvil.'
-- Las anomalías se detectan comparando cada fecha contra el histórico de la misma parcela, y contra los umbrales teóricos documentados de la enfermedad.
-- Empaquetado con Docker y Compose para que el despliegue no dependa de la máquina de nadie.
-- Incluye un bot de Telegram como vía de entrada de fotos de campo, con el que se documentaron detecciones desde el móvil.
+- 'Cuatro fuentes integradas en un solo flujo: Sentinel-2 vía Copernicus CDSE (índices NDVI, OSAVI y NDRE), AEMET Open Data, sensores IoT de campo y bot de Telegram con fotos etiquetadas.'
+- 'Predicción a 48h y 7 días con semáforo de riesgo de repilo, traduciendo índices espectrales y humedad a decisiones concretas de campo.'
+- Las anomalías se detectan comparando cada fecha contra el histórico de la misma parcela y contra los umbrales epidemiológicos del repilo.
+- Arquitectura modular en 5 vistas (histórico, predicción, detecciones, satélite y fincas) con caché en disco y empaquetado con Docker.
 limits:
 - El trabajo mide tendencia y anomalía relativa por parcela, no clasificación contra una verdad de campo anotada.
 - El análisis depende de la disponibilidad de imágenes sin nubes, así que puede haber periodos sin datos útiles.

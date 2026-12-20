@@ -138,7 +138,7 @@ const navLinks = [
 
     <div class="case__body container">
       <div class="case__prose">
-        {slug === 'pseudo-riemannian-gnn' && <ThesisExplorer client:visible locale={locale} />}
+        {slug === 'pseudo-riemannian-gnn' && <div id="explorer"><ThesisExplorer client:visible locale={locale} /></div>}
         <Content />
 
         {data.images.length > 0 && (

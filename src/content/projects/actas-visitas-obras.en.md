@@ -9,7 +9,7 @@ year: 2026
 order: 7
 status: in-progress
 visibility: case-study
-featured: true
+featured: false
 confidentiality: Private repository. It contains minutes and photographs from a real construction site and client.
 domains:
 - LLMs in production

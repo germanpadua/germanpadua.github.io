@@ -29,9 +29,9 @@ metrics:
   label: Score given by the panel
   basis: record
 highlights:
-- Differential geometry and graph learning foundations.
-- Adaptation of geometric operations, training and hyperparameter search.
-- Experimental comparison with GCN and GAT.
+- Differential geometry foundations on pseudo-Riemannian manifolds and pseudo-hyperboloids.
+- Exponential and logarithmic maps from the tangent space plus analysis of geodesic disconnection.
+- Systematic experimental comparison across QGCN, GCN, and GAT with hyperparameter tuning.
 limits:
 - Academic work based on the QGCN/HGCN reference architecture and code.
 - Results depend on dataset, configuration and task.

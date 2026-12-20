@@ -6,6 +6,8 @@
  * dense list. This is the page a reader lands on when the home page has convinced
  * them and they want the whole picture.
  */
+import { Image } from 'astro:assets';
+import { projectImage } from '../lib/projectImages';
 import Base from '../layouts/Base.astro';
 import { getProjects, projectPath } from '../lib/content';
 import { useTranslations, type Locale } from '../i18n/ui';
@@ -47,15 +49,14 @@ const domains = [...byDomain.entries()].sort((a, b) => b[1] - a[1] || a[0].local
         <p class="section-head__lead">{t.sections.projects.lead}</p>
       </header>
 
-      <ul class="domains" role="list">
-        {
-          domains.map(([domain, count]) => (
-            <li class="domains__item">
-              {domain} <span class="tabular domains__count">({count})</span>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="filter" hidden>
+        <label for="project-topic">{locale === 'es' ? 'Explorar por tema' : 'Explore by topic'}</label>
+        <select id="project-topic">
+          <option value="">{locale === 'es' ? 'Todos los temas' : 'All topics'}</option>
+          {domains.map(([domain, count]) => <option value={domain}>{domain} ({count})</option>)}
+        </select>
+        <output for="project-topic" aria-live="polite"></output>
+      </div>
 
       <table class="table">
         <caption class="sr-only">
@@ -75,12 +76,13 @@ const domains = [...byDomain.entries()].sort((a, b) => b[1] - a[1] || a[0].local
             projects.map((entry) => {
               const { data } = entry;
               return (
-                <tr>
+                <tr data-domains={JSON.stringify(data.domains)}>
                   <td data-label={t.projects.status}>
                     <span class="status">{t.projects.statuses[data.status]}</span>
                   </td>
                   <th scope="row" data-label={locale === 'es' ? 'Proyecto' : 'Project'}>
                     <a class="table__title" href={projectPath(locale, data.slug)}>
+                      {data.images[0] && <Image class="thumb" src={projectImage(data.images[0].file)} width={130} height={85} fit="cover" alt="" loading="lazy" />}
                       {data.title}
                     </a>
                     <span class="table__summary">{data.summary}</span>
@@ -100,6 +102,22 @@ const domains = [...byDomain.entries()].sort((a, b) => b[1] - a[1] || a[0].local
       </table>
     </div>
   </section>
+  <script is:inline>
+    const filter = document.querySelector('.filter');
+    const select = filter.querySelector('select');
+    const rows = [...document.querySelectorAll('tr[data-domains]')];
+    const updateProjects = () => {
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !!select.value && !JSON.parse(row.dataset.domains).includes(select.value);
+        if (!row.hidden) count++;
+      }
+      filter.querySelector('output').textContent = count + (document.documentElement.lang.startsWith('es') ? ' proyecto' : ' project') + (count === 1 ? '' : 's');
+    };
+    filter.hidden = false;
+    select.addEventListener('change', updateProjects);
+    updateProjects();
+  </script>
 </Base>
 
 <style>
@@ -109,24 +127,11 @@ const domains = [...byDomain.entries()].sort((a, b) => b[1] - a[1] || a[0].local
     color: var(--fg-strong);
   }
 
-  .domains {
-    list-style: none;
-    margin: 0 0 var(--space-l);
-    padding: 0 0 var(--space-s);
-    border-bottom: var(--rule) var(--border-style) var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-  }
-
-  .domains__item {
-    font-size: var(--text-sm);
-    color: var(--fg);
-  }
-
-  .domains__count {
-    color: var(--fg-muted);
-  }
+  .filter:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:1rem; margin-bottom:2rem; background:var(--bg-inset); }
+  .filter select { max-width:100%; min-height:2.7rem; font:inherit; border:1px solid var(--border-strong); padding:.3rem .6rem; color:var(--fg-strong); background:var(--bg-raised); }
+  .filter output { margin-inline-start:auto; color:var(--fg-muted); }
+  .table tr[hidden] { display:none; }
+  .thumb { width:5.5rem; height:3.6rem; float:left; margin:0 .8rem .35rem 0; object-fit:cover; }
 
   .table {
     width: 100%;

@@ -51,7 +51,7 @@ const es = {
     greeting: 'Hola, soy',
     headline: 'IA, matemáticas, datos y curiosidad.',
     support:
-      'Matemático, ingeniero informático y científico de datos. Trabajo en modelos de riesgo de crédito y desarrollo proyectos de IA y aprendizaje automático.',
+      'Soy matemático e ingeniero informático. En Cajamar modelo el riesgo de crédito. Por mi cuenta exploro el aprendizaje automático con grafos, mapas y datos de Fórmula 1.',
     primaryAction: 'Ver los proyectos',
     secondaryAction: 'Experiencia',
   },
@@ -60,7 +60,7 @@ const es = {
     projects: {
       eyebrow: 'Trabajo',
       title: 'Proyectos',
-      lead: 'Una selección de investigación, ingeniería y aplicaciones.',
+      lead: '¿Cuándo pierde ritmo un monoplaza? ¿Qué revela un satélite sobre un olivar? ¿Cómo cambia una red cuando cambia su geometría?',
     },
     skills: {
       eyebrow: 'Herramientas',
@@ -348,13 +348,13 @@ const en: Dictionary = {
     greeting: "Hi, I'm",
     headline: 'AI, mathematics, data and curiosity.',
     support:
-      'Mathematician, computer scientist and data scientist. I work on credit risk models and build AI and machine learning projects.',
+      'I’m a mathematician and computer engineer. At Cajamar I model credit risk. In my own time I explore machine learning through graphs, maps and Formula 1 data.',
     primaryAction: 'See the projects',
     secondaryAction: 'Experience',
   },
   sections: {
     work: { eyebrow: 'Track record', title: 'Experience', lead: '' },
-    projects: { eyebrow: 'Work', title: 'Projects', lead: 'Selected research, engineering and applications.' },
+    projects: { eyebrow: 'Work', title: 'Projects', lead: 'When does a race car lose pace? What can a satellite tell us about an olive grove? How does geometry change what a network learns?' },
     skills: {
       eyebrow: 'Toolbox',
       title: 'Knowledge in practice',

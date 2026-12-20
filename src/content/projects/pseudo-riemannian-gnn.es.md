@@ -29,9 +29,9 @@ metrics:
   label: Calificación del tribunal
   basis: record
 highlights:
-- Fundamentos de geometría diferencial y aprendizaje sobre grafos.
-- Adaptación de operaciones geométricas, entrenamiento y búsqueda de hiperparámetros.
-- Comparación experimental con GCN y GAT.
+- Fundamentos de geometría diferencial en variedades pseudo-riemannianas y pseudo-hiperboloides.
+- Aplicación exponencial y logarítmica desde el espacio tangente y análisis de la desconexión geodésica.
+- Comparativa experimental sistemática entre QGCN, GCN y GAT con búsqueda de hiperparámetros.
 limits:
 - Trabajo académico basado en la arquitectura y el código de referencia de QGCN/HGCN.
 - Los resultados dependen del dataset, la configuración y la tarea.

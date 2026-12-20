@@ -32,13 +32,10 @@ images:
   caption: Illustrative view based on the project.
 metrics: []
 highlights:
-- 'The dashboard translates spectral indices into farmer''s language. It does not show raw NDVI, it shows whether the plot is doing worse or better
-  than in previous years and in which specific area.'
-- 'It crosses four sources that do not talk to each other: satellite imagery, weather forecasts, a field station and observations from the farmer
-  himself, sent from his phone.'
-- Anomalies are detected by comparing each date against the history of the same plot and against documented theoretical thresholds for the disease.
-- Packaged with Docker and Compose so that deployment does not depend on anyone's machine.
-- Includes a Telegram bot as an intake channel for field photos, which was used to document detections from a phone.
+- 'Four integrated data sources in one workflow: Sentinel-2 via Copernicus CDSE (NDVI, OSAVI and NDRE indices), AEMET Open Data, field IoT sensors, and a Telegram bot for geotagged field photos.'
+- '48-hour and 7-day olive leaf spot risk forecast with a traffic-light alert system translating spectral and weather signals into field decisions.'
+- Anomalies are detected by comparing each date against the plot historical baseline and documented disease thresholds.
+- Modular 5-view architecture (history, forecast, detections, satellite, and farm management) with disk caching and Docker packaging.
 limits:
 - The work measures trends and relative anomalies per plot, not classification against annotated ground truth.
 - The analysis depends on the availability of cloud-free images, so there may be periods without useful data.

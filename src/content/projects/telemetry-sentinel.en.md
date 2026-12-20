@@ -8,9 +8,8 @@ period: September - October 2026
 year: 2026
 order: 1
 status: research
-visibility: case-study
+visibility: public
 featured: true
-confidentiality: Private code; public presentation and results explorer.
 domains:
 - anomaly detection
 - time series
@@ -34,6 +33,7 @@ limits:
 - Few real labelled episodes.
 - The site replays saved runs, it is not a live alerting service.
 links:
+  repo: https://github.com/germanpadua/telemetry-sentinel
   demo: https://telemetry-sentinel.vercel.app/
 ---
 

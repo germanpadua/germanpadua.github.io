@@ -9,7 +9,7 @@ year: 2026
 order: 6
 status: in-progress
 visibility: case-study
-featured: true
+featured: false
 confidentiality: 'The application has a public landing page and invitation-only authentication.'
 domains:
 - web applications

@@ -7,7 +7,7 @@ kind: degree
 period: September 2019 — June 2024
 start: 2019-09
 end: 2024-06
-summary: Five years taking both degrees at the same time.
+summary: My thesis brought the two degrees together through graph neural networks on pseudo-Riemannian manifolds. It received a grade of 9.9 out of 10.
 highlights:
 - Algebra, analysis, geometry, probability and statistical inference.
 - Algorithms, systems, databases, machine learning and computer vision.

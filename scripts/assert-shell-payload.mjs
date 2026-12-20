@@ -87,6 +87,13 @@ const ROUTE_BUDGETS = [
     reason: 'skill map (en): the graph island with the WU-C2 HUD, the terminal behind the nav button and the shell bootstrap',
   },
   {
+    pattern: /^\/(proyectos|en\/projects)\/$/,
+    inlineMax: SHELL_ROUTE_INLINE,
+    totalMax: 42700,
+    scripts: ['_astro/Terminal.', '_astro/client.'],
+    reason: 'project index: terminal and topic filter',
+  },
+  {
     pattern: /.*/,
     inlineMax: SHELL_ROUTE_INLINE,
     totalMax: 42000,

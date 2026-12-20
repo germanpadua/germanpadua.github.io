@@ -15,7 +15,7 @@ const supporting = await getSupportingProjects(locale);
   <div class="container">
     <header class="section-head"><h2>{t.sections.projects.title}</h2><p class="section-head__lead">{t.sections.projects.lead}</p></header>
     <ul class="selected-projects" role="list">
-      {featured.map(({data}, index) => <li class:list={['selected-project', { 'selected-project--lead': index === 0, 'selected-project--closing': index === featured.length - 1 }]}>
+      {featured.map(({data}, index) => <li class:list={['selected-project', { 'selected-project--lead': index === 0 }]}>
         <a class="selected-project__visual" href={projectPath(locale,data.slug)} aria-label={data.title}>
           {data.slug === 'pseudo-riemannian-gnn' ? <ResearchPreview compact locale={locale} /> : data.slug === 'telemetry-sentinel' ? <TelemetryPreview locale={locale} /> : data.images[0] ? <Picture src={projectImage(data.images[0].file)} alt={data.images[0].alt} widths={[480,900]} sizes={index === 0 ? '(max-width: 56rem) 92vw, 54vw' : '(max-width: 48rem) 92vw, 42vw'} formats={['avif','webp']} loading="lazy" decoding="async" /> : <div class="selected-project__plain"><span>{data.domains[0]}</span><strong>{data.title}</strong><p>{data.stack.slice(0,3).join(' · ')}</p></div>}
         </a>
@@ -51,8 +51,7 @@ const supporting = await getSupportingProjects(locale);
     gap: var(--space-s);
   }
 
-  .selected-project--lead,
-  .selected-project--closing {
+  .selected-project--lead {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -63,20 +62,6 @@ const supporting = await getSupportingProjects(locale);
   .selected-project--lead {
     padding-bottom: var(--space-xl);
     border-bottom: var(--rule) var(--border-style) var(--border);
-  }
-
-  .selected-project--closing {
-    grid-template-columns: 1fr 1.35fr;
-    padding-top: var(--space-xl);
-    border-top: var(--rule) var(--border-style) var(--border);
-  }
-
-  .selected-project--closing .selected-project__visual {
-    order: 2;
-  }
-
-  .selected-project--closing .selected-project__content {
-    order: 1;
   }
 
   .selected-project__visual {
@@ -253,16 +238,12 @@ const supporting = await getSupportingProjects(locale);
   }
 
   @media (max-width: 56rem) {
-    .selected-project--lead,
-    .selected-project--closing {
+    .selected-project--lead {
       grid-template-columns: 1fr;
       gap: var(--space-m);
     }
 
-    .selected-project--closing .selected-project__visual,
-    .selected-project--closing .selected-project__content {
-      order: unset;
-    }
+
   }
 
   @media (max-width: 48rem) {

@@ -9,7 +9,7 @@ year: 2026
 order: 4
 status: shipped
 visibility: public
-featured: true
+featured: false
 domains:
 - agentes de voz
 - LLMs

@@ -9,7 +9,7 @@ year: 2026
 order: 6
 status: in-progress
 visibility: case-study
-featured: true
+featured: false
 confidentiality: 'La aplicación tiene landing pública y autenticación por invitación.'
 domains:
 - aplicaciones web

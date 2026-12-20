@@ -10,7 +10,7 @@ year: 2026
 order: 7
 status: in-progress
 visibility: case-study
-featured: true
+featured: false
 confidentiality: Repositorio privado. Contiene actas y fotografías de una obra y un cliente reales.
 domains:
 - LLMs en producción

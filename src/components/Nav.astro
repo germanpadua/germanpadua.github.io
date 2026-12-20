@@ -1,5 +1,4 @@
 ---
-import ThemeSwitch from './ThemeSwitch.astro';
 import { identity, useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -17,11 +16,8 @@ const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a class="nav__brand" href={locale === 'es' ? '/' : '/en/'}>
-      <span class="nav__brand-text">
-        <span class="nav__brand-name">{identity.name}</span>
-        <span class="nav__brand-role">{t.hero.eyebrow}</span>
-      </span>
+    <a class="nav__brand" href={locale === 'es' ? '/' : '/en/'} aria-label={identity.name}>
+      <span class="nav__mark">gp<span>.</span></span>
     </a>
 
     <nav class="nav__links" aria-label={t.nav.label}>
@@ -40,7 +36,6 @@ const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
       <button type="button" class="nav__terminal" data-terminal-open hidden aria-haspopup="dialog" aria-controls="terminal-mode" aria-expanded="false" title={locale === 'es' ? 'Abrir modo terminal' : 'Open terminal mode'}>
         <span aria-hidden="true">&gt;_</span><span class="sr-only">{locale === 'es' ? 'Abrir modo terminal' : 'Open terminal mode'}</span>
       </button>
-      <ThemeSwitch />
       <a
         class="nav__lang"
         href={alternate[otherLocale]}
@@ -118,6 +113,21 @@ const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
   .nav__brand-name {
     font-family: var(--font-display);
     color: var(--fg-strong);
+  }
+
+  .nav__mark {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--fg-strong);
+  }
+
+  .nav__mark span {
+    color: var(--accent);
+  }
     font-weight: 600;
     font-size: 1.35rem;
     letter-spacing: -0.025em;
