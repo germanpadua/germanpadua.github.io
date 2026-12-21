@@ -42,7 +42,7 @@ const play = es ? 'Reproducir' : 'Play';
     </pattern>
     <rect x={Number(startX) - 18} y={Number(startY) - 9} width="36" height="18" fill="url(#finish)"/>
     <path d="M140 283h-34m10 -7 -10 7 10 7" fill="none" stroke="var(--track)" stroke-width="3" />
-    <circle data-car r="10" fill="var(--orange)" stroke="var(--bg)" stroke-width="1.5" />
+    <circle data-car r="10" fill="var(--signal)" stroke="var(--bg)" stroke-width="1.5" />
   </svg>
   <div class="plot">
     <div class="key"><span>km/h</span><span>{es ? 'Coche 16' : 'Car 16'}</span><span>{es ? 'Referencia' : 'Reference'}</span></div>
@@ -52,7 +52,7 @@ const play = es ? 'Reproducir' : 'Play';
         <path d={`M56 ${py(speed)}h776`} stroke="var(--border-strong)" stroke-width=".8"/>
       </g>)}
       {[0,1,2,3,4].map(km => <text x={px(km*1000)} y="291" text-anchor="middle">{km} km</text>)}
-      <polyline points={line('speed_kmh')} fill="none" stroke="var(--orange)" stroke-width="3.3" stroke-linejoin="round"/>
+      <polyline points={line('speed_kmh')} fill="none" stroke="var(--signal)" stroke-width="3.3" stroke-linejoin="round"/>
       <polyline points={line('reference_kmh')} fill="none" stroke="var(--fg-muted)" stroke-width="2.6" stroke-dasharray="6 5"/>
       <g fill="var(--fg-muted)" font-size="16">
         <path d="M193 229l-6 -19M512 223l22 -13" stroke="currentColor" fill="none"/>
@@ -60,8 +60,8 @@ const play = es ? 'Reproducir' : 'Play';
         <text x="485" y="241" text-anchor="middle">{es ? 'Frenadas sucesivas' : 'Repeated braking dips'}</text>
       </g>
       <g data-cursor transform={`translate(${px(alert.s_m)} 0)`}>
-        <path d="M0 10V262" stroke="var(--orange)" stroke-width="2"/>
-        <circle cy={py(alert.speed_kmh)} r="5" fill="var(--orange)" />
+        <path d="M0 10V262" stroke="var(--signal)" stroke-width="2"/>
+        <circle cy={py(alert.speed_kmh)} r="5" fill="var(--signal)" />
       </g>
     </svg>
   </div>
@@ -101,7 +101,7 @@ const play = es ? 'Reproducir' : 'Play';
     content: '';
     display: inline-block;
     width: 2em;
-    border-top: 3px solid var(--orange);
+    border-top: 3px solid var(--signal);
     vertical-align: middle;
     margin-right: 0.55em;
   }
@@ -131,7 +131,7 @@ const play = es ? 'Reproducir' : 'Play';
     height: 4px;
     background: linear-gradient(
       to right,
-      var(--orange) var(--progress),
+      var(--signal) var(--progress),
       var(--border-strong) var(--progress)
     );
     border-radius: 4px;
@@ -141,7 +141,7 @@ const play = es ? 'Reproducir' : 'Play';
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--orange);
+    background: var(--signal);
     margin-top: -7px;
   }
   input::-moz-range-track {
@@ -149,10 +149,10 @@ const play = es ? 'Reproducir' : 'Play';
     background: var(--border-strong);
   }
   input::-moz-range-progress {
-    background: var(--orange);
+    background: var(--signal);
   }
   input::-moz-range-thumb {
-    background: var(--orange);
+    background: var(--signal);
     border: 0;
     width: 18px;
     height: 18px;

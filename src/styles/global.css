@@ -519,25 +519,6 @@ blockquote {
 :root {
   --page-max: 106rem;
   --gutter: clamp(18px, 4.25vw, 76px);
-  --track: #00383a;
-  --orange: #e94b00;
-}
-:root[data-theme="atlas"] {
-  --bg: #faf9f5;
-  --fg: #16191a;
-  --fg-strong: #090c0d;
-  --fg-muted: #515960;
-  --border: #d7d6d1;
-  --border-strong: #b6b7b3;
-  --accent: #b63900;
-  --accent-soft: #ffede3;
-  --bg-inset: #f0efe9;
-  --bg-hover: #f3efe9;
-}
-:root[data-theme="tinta"] {
-  --track: #9cdddb;
-  --orange: #ff864f;
-  --accent: #ff9664;
 }
 .section .container, .footer .container { max-width: 88rem; }
 .section-head h2 { letter-spacing: -.05em; font-weight: 700; }

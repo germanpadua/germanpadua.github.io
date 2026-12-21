@@ -1,52 +1,40 @@
-/* ============================================================================
-   ATLAS — paper and ink, scientific editorial.
-   ----------------------------------------------------------------------------
-   The default. Legible in daylight, dense enough for tables of numbers, and
-   deliberately close to a printed paper: warm paper stock, one cool measuring
-   accent, one warm accent for secondary emphasis.
-   ========================================================================== */
-
+/* Atlas — warm paper, charcoal ink and burgundy highlights. */
 :root:not([data-theme]),
 [data-theme="atlas"] {
-  --poster: #323ab2;
-  --bg: #faf9f6;
-  --bg-raised: #ffffff;
-  --bg-inset: #eeedf8;
-  --bg-hover: #e6e5f4;
-  --bg-overlay: rgba(16, 20, 26, 0.55);
+  --poster: #a12341;
+  --bg: #f7f2e8;
+  --bg-raised: #fffcf6;
+  --bg-inset: #f0e9dd;
+  --bg-hover: #ebe2d5;
+  --bg-overlay: rgba(35, 28, 27, 0.55);
 
-  --fg: #323344;
-  --fg-strong: #1f213a;
-  --fg-muted: #58596b;
-  --fg-faint: #8b939f;
+  --fg: #302927;
+  --fg-strong: #231c1b;
+  --fg-muted: #635955;
+  --fg-faint: #72675e;
   --fg-on-accent: #ffffff;
 
-  --border: #d9d8e3;
-  --border-strong: #aeadc4;
+  --border: #dbd3c7;
+  --border-strong: #bdb1a1;
 
-  --accent: #3139a5;
-  /*
-   * Atlas is the only light theme, and it is the only one where the coloured tokens
-   * were failing WCAG AA as small text: amber, green and the secondary accent all sat
-   * around 3.5-4.5 to 1 against the paper. Each value below is the smallest step toward
-   * black that clears 4.5:1 against every surface the theme defines, which keeps the hue
-   * recognisable instead of turning "warning" into a brown.
-   */
-  --accent-2: #9c550a;
+  --track: #352f2b;
+  --signal: #a12341;
+  --accent: #8a1b35;
+  --accent-2: #834809;
   --accent-3: #6b4ea8;
-  --accent-soft: rgba(49, 57, 165, 0.1);
+  --accent-soft: rgba(161, 35, 65, 0.1);
 
-  --ok: #14764c;
-  --warn: #866008;
-  --err: #b3261e;
-  --info: #3139a5;
+  --ok: #11613f;
+  --warn: #745007;
+  --err: #9b251e;
+  --info: #8a1b35;
 
-  --shadow-sm: 0 1px 2px rgba(16, 20, 26, 0.05);
-  --shadow: 0 1px 2px rgba(16, 20, 26, 0.05), 0 12px 32px -20px rgba(16, 20, 26, 0.35);
+  --shadow-sm: 0 1px 2px rgba(35, 28, 27, 0.05);
+  --shadow: 0 1px 2px rgba(35, 28, 27, 0.05), 0 12px 32px -20px rgba(35, 28, 27, 0.35);
   --glow: none;
 
   --node-math: #6b4ea8;
-  --node-cs: #3139a5;
+  --node-cs: #8a1b35;
   --node-ds: #157f52;
   --node-tools: #a2590a;
   --node-lang: #8c2f5c;
@@ -55,10 +43,10 @@
   --grid-size: 3.5rem;
   --ornament-opacity: 1;
 
-  --hero-glow: radial-gradient(ellipse 78% 55% at 50% 0%, rgba(49, 57, 165, 0.11), transparent 72%);
+  --hero-glow: radial-gradient(ellipse 78% 55% at 50% 0%, rgba(161, 35, 65, 0.11), transparent 72%);
   --hero-pattern:
-    linear-gradient(to right, rgba(16, 20, 26, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 20, 26, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(35, 28, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 28, 27, 0.04) 1px, transparent 1px);
   --hero-pattern-size: 3rem 3rem;
 
   --font-display: var(--font-sans);

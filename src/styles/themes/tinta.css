@@ -18,7 +18,9 @@
   --border: rgba(242, 244, 248, 0.11);
   --border-strong: rgba(242, 244, 248, 0.22);
 
-  --accent: #e8b84b;
+  --track: #9cdddb;
+  --signal: #ff864f;
+  --accent: #ff9664;
   --accent-2: #4ad2b8;
   --accent-3: #8fa8ff;
   --accent-soft: rgba(232, 184, 75, 0.14);
