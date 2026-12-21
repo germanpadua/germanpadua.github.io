@@ -9,7 +9,7 @@ year: 2025
 order: 2
 status: shipped
 visibility: case-study
-featured: true
+featured: false
 confidentiality: Repository kept private while I clean third-party field data. The master's thesis report is public.
 domains:
 - remote sensing

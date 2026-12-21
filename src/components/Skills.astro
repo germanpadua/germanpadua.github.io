@@ -1,5 +1,5 @@
 ---
-import AreaPreview from './AreaPreview.astro';
+import SkillStage from './SkillStage.astro';
 import SkillDirectory from './SkillDirectory.astro';
 import { skillMapPath } from '../lib/content';
 import { useTranslations, type Locale } from '../i18n/ui';
@@ -20,7 +20,7 @@ const t = useTranslations(locale);
       <p class="section-head__lead">{t.sections.skills.lead}</p>
     </header>
 
-    <AreaPreview locale={locale} />
+    <SkillStage locale={locale} />
 
     <p class="skills__cta"><a class="btn btn--primary" href={skillMapPath(locale)}>{t.sections.skills.cta}</a></p>
     <p class="skills__context">{locale === 'es' ? 'Un mapa de lo que he estudiado y de lo que utilizo. Cada nodo enlaza con su formación y, cuando corresponde, con proyectos donde lo he aplicado.' : 'A map of what I have studied and what I use. Each node shows its coursework and, where applicable, projects where I have applied it.'}</p>

@@ -9,7 +9,7 @@
  * minimum.
  *
  * The theme loop matters: contrast is per theme, so a palette that fails only in
- * `nebula` has to fail here rather than in a reader's browser.
+ * `tinta` has to fail here rather than in a reader's browser.
  *
  * Run: pnpm test:a11y
  */
@@ -18,7 +18,7 @@ import { chromium } from 'playwright';
 import { withPreview } from './lib/preview-server.mjs';
 
 const ROUTES = [
-  { path: '/', label: 'home (es)' },
+  { path: '/es/', label: 'home (es)' },
   { path: '/en/', label: 'home (en)' },
   { path: '/proyectos/', label: 'projects index (es)' },
   { path: '/proyectos/telemetry-sentinel/', label: 'case study (es)' },
@@ -29,7 +29,7 @@ const ROUTES = [
   { path: '/404.html', label: 'not found' },
 ];
 
-const THEMES = ['atlas', 'tinta', 'phosphor', 'nebula'];
+const THEMES = ['atlas', 'tinta'];
 
 const failures = [];
 const check = (ok, label, detail = '') => {
@@ -145,7 +145,7 @@ async function checkKeyboard(page) {
     const rect = el.getBoundingClientRect();
     return { text: (el.textContent ?? '').trim(), hasFocus: el !== document.body, visible: rect.width > 0 && rect.top >= -1 };
   });
-  check(first.text.toLowerCase().includes('saltar'), 'keyboard: the first stop is the skip link', first.text);
+  check(first.text === 'Skip to content', 'keyboard: the first stop is the skip link', first.text);
   check(first.visible, 'keyboard: the skip link becomes visible on focus');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(150);

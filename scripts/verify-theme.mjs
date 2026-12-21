@@ -79,22 +79,20 @@ async function main() {
       check(`${scheme}: theme-color follows the theme`, initial.themeColor, swatch);
 
       // --- 2. an explicit choice wins over the system ---------------------
-      await page.click('[data-theme-switch] input[value="phosphor"]');
+      const chosenTheme = expected === 'atlas' ? 'tinta' : 'atlas';
+      await page.click(`[data-theme-switch] input[value="${chosenTheme}"]`);
       await page.waitForTimeout(120);
       const chosen = await snapshot(page);
-      check(`${scheme}: click switches the theme`, chosen.theme, 'phosphor');
-      check(`${scheme}: click persists`, chosen.stored, 'phosphor');
-
-      const phosphorSwatch = await page.evaluate(
-        () => document.querySelector('[data-theme-switch] input[value="phosphor"]').dataset.swatch,
-      );
-      check(`${scheme}: theme-color follows the choice`, chosen.themeColor, phosphorSwatch);
+      check(`${scheme}: click switches the theme`, chosen.theme, chosenTheme);
+      check(`${scheme}: click persists`, chosen.stored, chosenTheme);
+      const chosenSwatch = await page.locator('[data-theme-switch] input:checked').getAttribute('data-swatch');
+      check(`${scheme}: theme-color follows the choice`, chosen.themeColor, chosenSwatch);
 
       // --- 3. the stored choice survives a reload, and outranks the system -
       await page.reload({ waitUntil: 'networkidle' });
       const reloaded = await snapshot(page);
-      check(`${scheme}: stored theme survives reload`, reloaded.theme, 'phosphor');
-      check(`${scheme}: control still reflects it`, reloaded.checked, 'phosphor');
+      check(`${scheme}: stored theme survives reload`, reloaded.theme, chosenTheme);
+      check(`${scheme}: control still reflects it`, reloaded.checked, chosenTheme);
 
       check(`${scheme}: no console errors`, errors, []);
       await context.close();
@@ -114,6 +112,7 @@ async function main() {
       const context = await browser.newContext({ viewport: { width, height: 800 } });
       const probe = await context.newPage();
       await probe.goto(`${baseUrl}${ROUTE}`, { waitUntil: 'networkidle' });
+      await probe.locator('[data-theme-switch]').scrollIntoViewIfNeeded();
       const reachable = await probe.evaluate(() => {
         const inputs = [...document.querySelectorAll('[data-theme-switch] input')];
         return inputs.map((input) => {

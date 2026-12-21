@@ -15,7 +15,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   i18n: {
-    defaultLocale: 'es',
+    defaultLocale: 'en',
     locales: ['es', 'en'],
     routing: {
       prefixDefaultLocale: false,
@@ -41,7 +41,7 @@ export default defineConfig({
       fallbacks: ['Georgia', 'serif'],
     },
     {
-      name: 'Inter',
+      name: 'Space Grotesk',
       cssVariable: '--font-sans',
       provider: fontProviders.google(),
       weights: [400, 500, 600, 700],
@@ -72,14 +72,14 @@ export default defineConfig({
     preact({ compat: false }),
     sitemap({
       i18n: {
-        defaultLocale: 'es',
+        defaultLocale: 'en',
         locales: {
           es: 'es-ES',
           en: 'en-GB',
         },
       },
       /* Working routes, not content: they must never reach a crawler. */
-      filter: (page) => !/\/(lab|og)\/?($|[?#])/.test(page),
+      filter: (page) => !/^\/(lab|og)\/?$/.test(new URL(page).pathname),
     }),
   ],
   vite: {

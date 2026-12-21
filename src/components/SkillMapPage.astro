@@ -8,7 +8,7 @@
  * section, with the home's sections as the nav anchors.
  */
 import Base from '../layouts/Base.astro';
-import SkillGraph from './islands/SkillGraph';
+import SkillStage from './SkillStage.astro';
 import SkillDirectory from './SkillDirectory.astro';
 import { getSkillGraph } from '../lib/content';
 import { useTranslations, type Locale } from '../i18n/ui';
@@ -23,9 +23,9 @@ const t = useTranslations(locale);
 const graph = await getSkillGraph();
 
 const navLinks = [
-  { href: `${locale === 'es' ? '/' : '/en/'}#work`, label: t.nav.work },
-  { href: `${locale === 'es' ? '/' : '/en/'}#skills`, label: t.nav.skills },
-  { href: `${locale === 'es' ? '/' : '/en/'}#contact`, label: t.nav.contact },
+  { href: `${locale === 'es' ? '/es/' : '/en/'}#work`, label: t.nav.work },
+  { href: `${locale === 'es' ? '/es/' : '/en/'}#skills`, label: t.nav.skills },
+  { href: `${locale === 'es' ? '/es/' : '/en/'}#contact`, label: t.nav.contact },
 ];
 
 ---
@@ -53,44 +53,7 @@ const navLinks = [
         minimum width, scroll container for panning, zoom steps); this wrapper only
         offers it the room and keeps the page from jumping while the island loads.
       */}
-      <div class="map__stage">
-        <SkillGraph
-          client:visible
-          dataUrl={`/data/${locale}/skills.json`}
-          labels={{
-            areas: t.graph.areas,
-            reset: t.graph.reset,
-            showAll: t.graph.showAll,
-            hint: t.graph.hint,
-            usedIn: t.graph.usedIn,
-            empty: t.graph.empty,
-            noMatches: t.graph.noMatches,
-            loading: t.graph.loading,
-            failed: t.graph.failed,
-            canvasLabel: t.graph.canvasLabel,
-            selected: t.graph.selected,
-            search: t.graph.search,
-            searchPlaceholder: t.graph.searchPlaceholder,
-            jumpTo: t.graph.jumpTo,
-            clear: t.graph.clear,
-            layers: t.graph.layers,
-            legend: t.graph.legend,
-            hud: t.graph.hud,
-            core: t.graph.core,
-            close: t.graph.close,
-            zoom: t.graph.zoom,
-            levelLabel: t.graph.levelLabel,
-            levelLabels: t.graph.level,
-            freshnessLabel: t.graph.freshnessLabel,
-            freshnessLabels: t.graph.freshness,
-            lastActivity: t.graph.lastActivity,
-            lastReviewed: t.graph.lastReviewed,
-            levelRule: t.graph.levelRule,
-            freshnessRule: t.graph.freshnessRule,
-            layerNames: t.graph.layerNames,
-          }}
-        />
-      </div>
+      <SkillStage locale={locale} />
 
       {/*
         The directory's area names are h3 elements (shared with the home
@@ -116,8 +79,4 @@ const navLinks = [
     margin-bottom: var(--space-m);
   }
 
-  .map__stage {
-    /* The island owns its stage height (islands.css); keep the slot reserved. */
-    min-height: 26rem;
-  }
 </style>

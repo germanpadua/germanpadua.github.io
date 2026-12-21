@@ -75,7 +75,7 @@ const personJsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={new URL(alternate.es, identity.site).href} />
     <link rel="alternate" hreflang="en" href={new URL(alternate.en, identity.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(alternate.es, identity.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternate.en, identity.site).href} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content="profile" />
@@ -114,7 +114,7 @@ const personJsonLd = {
 
   <body>
     <a class="skip-link" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-    {chrome && <Nav locale={locale} alternate={alternate} links={navLinks} />}
+    {chrome && <Nav locale={locale} alternate={alternate} />}
 
     <main id="main" tabindex="-1">
       <slot />

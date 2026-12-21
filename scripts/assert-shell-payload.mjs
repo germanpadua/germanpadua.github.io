@@ -38,18 +38,18 @@ const SHELL_ROUTE_INLINE = 8500;
  */
 const ROUTE_BUDGETS = [
   {
-    pattern: /^\/$/,
-    inlineMax: 8200,
-    totalMax: 63000,
-    scripts: ['_astro/Terminal.', '_astro/F1Game.', '_astro/client.'],
-    reason: 'home (es): shell plus the terminal and racing game islands, static skill preview',
+    pattern: /^\/(?:(?:en|es)\/)?$/,
+    inlineMax: 10600,
+    totalMax: 74000,
+    scripts: ['_astro/SkillGraph.', '_astro/Terminal.', '_astro/ThesisExplorer.', '_astro/client.'],
+    reason: 'home: skill map, terminal, project switcher, telemetry replay and graph comparison',
   },
   {
-    pattern: /^\/en\/$/,
-    inlineMax: 8200,
-    totalMax: 63000,
-    scripts: ['_astro/Terminal.', '_astro/F1Game.', '_astro/client.'],
-    reason: 'home (en): shell plus the terminal and racing game islands, static skill preview',
+    pattern: /^\/(en|es)\/lab\/$/,
+    inlineMax: 10600,
+    totalMax: 71000,
+    scripts: ['_astro/Terminal.', '_astro/ThesisExplorer.', '_astro/F1Game.', '_astro/client.'],
+    reason: 'interactive project showcase and racing game',
   },
   {
     pattern: /^\/lab\/$/,
@@ -73,11 +73,11 @@ const ROUTE_BUDGETS = [
     reason: 'thesis case: terminal dialog and saved experiment explorer',
   },
   {
-    pattern: /^\/mapa\/$/,
+    pattern: /^\/(mapa|(?:en|es)\/about)\/$/,
     inlineMax: 8500,
     totalMax: 64000,
     scripts: ['_astro/SkillGraph.', '_astro/Terminal.', '_astro/client.'],
-    reason: 'skill map (es): the graph island with the WU-C2 HUD, the terminal behind the nav button and the shell bootstrap',
+    reason: 'skill map (es) and about pages: the graph island with the WU-C2 HUD, the terminal behind the nav button and the shell bootstrap',
   },
   {
     pattern: /^\/en\/map\/$/,

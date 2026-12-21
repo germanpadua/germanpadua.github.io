@@ -103,7 +103,10 @@ export default function Terminal({ locale, dataUrl, labels }: Props) {
       document.querySelector<HTMLDialogElement>('#terminal-mode')?.close();
       const target = document.querySelector(action.selector);
       if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-      else window.location.href = `${locale === 'es' ? '/' : '/en/'}${action.selector}`;
+      else {
+        const home = locale === 'es' ? '/es/' : '/en/';
+        window.location.href = home + (action.selector === '#playground' ? 'lab/' : '') + action.selector;
+      }
       return;
     }
     if (action.kind === 'navigate') {

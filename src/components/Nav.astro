@@ -4,215 +4,92 @@ import { identity, useTranslations, type Locale } from '../i18n/ui';
 interface Props {
   locale: Locale;
   alternate: { es: string; en: string };
-  /** Only sections the page actually renders, so no anchor is ever dead. */
-  links: { href: string; label: string }[];
 }
 
-const { locale, alternate, links } = Astro.props;
+const { locale, alternate } = Astro.props;
 const t = useTranslations(locale);
 
-const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
+import portrait from '../assets/portrait.jpg';
+import { Image } from 'astro:assets';
+const es = locale === 'es';
+const home = es ? '/es/' : '/en/';
 ---
 
-<header class="nav" data-nav>
-  <div class="container nav__inner">
-    <a class="nav__brand" href={locale === 'es' ? '/' : '/en/'} aria-label={identity.name}>
-      <span class="nav__mark">gp<span>.</span></span>
-    </a>
-
-    <nav class="nav__links" aria-label={t.nav.label}>
-      <ul role="list">
-        {
-          links.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="nav__tools">
-      <button type="button" class="nav__terminal" data-terminal-open hidden aria-haspopup="dialog" aria-controls="terminal-mode" aria-expanded="false" title={locale === 'es' ? 'Abrir modo terminal' : 'Open terminal mode'}>
-        <span aria-hidden="true">&gt;_</span><span class="sr-only">{locale === 'es' ? 'Abrir modo terminal' : 'Open terminal mode'}</span>
-      </button>
-      <a
-        class="nav__lang"
-        href={alternate[otherLocale]}
-        hreflang={otherLocale}
-        lang={otherLocale}
-        title={t.nav.languageLabel}
-      >
-        {t.nav.languageShort}
-        <span class="sr-only"> · {t.nav.languageLabel}</span>
-      </a>
-    </div>
+<header class="mast container">
+  <a class="brand" href={home}>
+    <Image src={portrait} width={96} height={96} alt="" loading="eager"/>
+    {identity.name}
+  </a>
+  <nav aria-label={t.nav.label}>
+    <a href={es ? '/proyectos/' : '/en/projects/'}>{es ? 'Proyectos' : 'Projects'}</a>
+    <a href={home+'lab/'}>Lab</a>
+    <a href={home+'about/'}>{es ? 'Sobre mí' : 'About'}</a>
+    <a href={home+'#contact'}>{es ? 'Contacto' : 'Contact'} ↗</a>
+  </nav>
+  <div class="langs">
+    <a href={alternate.en} hreflang="en" aria-current={!es ? 'page' : undefined}>EN</a> /
+    <a href={alternate.es} hreflang="es" aria-current={es ? 'page' : undefined}>ES</a>
   </div>
-  <details class="nav__mobile container">
-    <summary>{locale === 'es' ? 'Secciones' : 'Sections'}</summary>
-    <nav aria-label={t.nav.label}>
-      <ul role="list">{links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
-    </nav>
-  </details>
 </header>
-
 <script is:inline>
-  (()=>{const m=document.querySelector('.nav__mobile');m?.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});const h=document.querySelector('[data-nav]');if(!h)return;const s=()=>h.toggleAttribute('data-scrolled',window.scrollY>12);s();window.addEventListener('scroll',s,{passive:true})})();
+  document.querySelectorAll('.langs a').forEach(link => link.addEventListener('click', () => {
+    try { localStorage.setItem('gp.lang', link.hreflang) } catch {}
+  }))
 </script>
-
 <style>
-  .nav__mobile { display: none; }
-  .nav__mobile summary { cursor: pointer; padding-block: .5rem; font-size: var(--text-sm); color: var(--fg-muted); }
-  .nav__mobile ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: .5rem 1rem; }
-  .nav__mobile a { font-size: var(--text-sm); text-decoration: none; }
-  .nav__terminal { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex: none; border: var(--rule) var(--border-style) var(--border); border-radius: var(--radius-pill); background: var(--bg-inset); font-family: var(--font-code); font-size: var(--text-sm); color: var(--fg-muted); transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
-  .nav__terminal:hover, .nav__terminal[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-  .nav__terminal[hidden] { display: none; }
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-nav);
-    background-color: transparent;
-    border-bottom: var(--rule) var(--border-style) transparent;
-    transition:
-      background-color var(--dur) var(--ease-out),
-      border-color var(--dur) var(--ease-out);
-  }
-
-  .nav[data-scrolled] {
-    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(14px) saturate(140%);
-    border-bottom-color: var(--border);
-  }
-
-  .nav__inner {
+  .mast,
+  .brand,
+  nav,
+  .langs {
     display: flex;
     align-items: center;
-    gap: var(--space-m);
-    min-height: 4.5rem;
   }
-
-  .nav__brand {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
+  .mast {
+    padding-block: clamp(14px, 1.1vw, 21px);
+    border-bottom: 1px solid var(--border);
+    gap: 4vw;
+    font-size: clamp(16px, 1.35vw, 23px);
+  }
+  .brand {
+    gap: 0.7em;
+    font-weight: 700;
+    font-size: 1.28em;
+    letter-spacing: -0.05em;
     margin-right: auto;
+  }
+  .brand img {
+    width: clamp(40px, 3.55vw, 60px);
+    border-radius: 50%;
+  }
+  nav {
+    gap: 3vw;
+  }
+  .langs {
+    gap: 0.6em;
+    font-size: 0.92em;
+  }
+  a {
+    min-height: 24px;
+    min-width: 24px;
+    color: var(--fg-strong);
     text-decoration: none;
-    flex: none;
-    min-width: 0;
-    max-width: 20rem;
   }
-
-  .nav__brand-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.1;
-  }
-
-  .nav__brand-name {
-    font-family: var(--font-display);
-    color: var(--fg-strong);
-  }
-
-  .nav__mark {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 600;
-    font-size: 2rem;
-    line-height: 1;
-    letter-spacing: -0.06em;
-    color: var(--fg-strong);
-  }
-
-  .nav__mark span {
+  a:hover {
     color: var(--accent);
   }
-    font-weight: 600;
-    font-size: 1.35rem;
-    letter-spacing: -0.025em;
-    white-space: nowrap;
+  [aria-current] {
+    font-weight: 700;
   }
-
-  .nav__brand-role {
-    display: none;
-  }
-
-  .nav__links ul {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: nowrap;
-  }
-
-  .nav__links {
-    flex: none;
-  }
-
-  .nav__links a {
-    display: block;
-    padding: 0.45rem 0.65rem;
-    border-radius: var(--radius-sm);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--fg-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-      color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out);
-  }
-
-  .nav__links a:hover {
-    color: var(--fg-strong);
-    background-color: var(--bg-hover);
-  }
-
-  .nav__tools {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    flex: none;
-  }
-
-  .nav__lang {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.25rem;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--fg-muted);
-    text-decoration: none;
-    padding: 0.25rem 0.65rem;
-    border: var(--rule) var(--border-style) var(--border);
-    border-radius: var(--radius-pill);
-    transition:
-      color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
-  }
-
-  .nav__lang:hover {
-    color: var(--fg-strong);
-    border-color: var(--border-strong);
-  }
-
-  /* Leave room for the brand and all tools before revealing section links. */
-  @media (max-width: 75rem) {
-    .nav__mobile { display: block; }
-    .nav__links {
-      display: none;
+  @media (max-width: 760px) {
+    .mast {
+      flex-wrap: wrap;
+      gap: 14px;
     }
-  }
-  @media (max-width: 30rem) {
-    .nav__inner { gap: .4rem; min-height: 3.75rem; }
-    .nav__brand-name { font-size: 1.05rem; }
-    .nav__tools { gap: .25rem; }
-    .nav__lang { padding-inline: .45rem; min-height: 2rem; font-size: 0.8125rem; }
-    .nav__terminal { width: 2rem; height: 2rem; }
+    nav {
+      order: 3;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 15px;
+    }
   }
 </style>

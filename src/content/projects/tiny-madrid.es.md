@@ -9,9 +9,11 @@ year: 2026
 order: 0
 status: shipped
 visibility: public
-featured: false
+featured: true
 domains: [Cartografía, Evaluación de modelos]
 stack: [Python, JavaScript, Clef, Cloudflare Workers, D1, R2]
+highlights:
+- En 280 pruebas etiquetadas, el pincel tomó la decisión esperada en 260 casos.
 images:
 - file: tiny-madrid-after
   alt: Mercadillo de Navidad ilustrado en la Puerta del Sol

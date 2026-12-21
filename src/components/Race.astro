@@ -1,0 +1,167 @@
+---
+import evidence from '../assets/data/telemetry-preview.json';
+import track from '../assets/data/sakhir.json';
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+// The replay samples the centreline at 25 m intervals from the start line.
+const outline = track.map(([x, y]) => [((y! + 3472) / 26).toFixed(2), ((7467 - x!) / 26).toFixed(2)]);
+const stop = evidence.trace.findIndex((point) => point.speed_kmh === 0);
+const samples = evidence.trace.slice(0, stop < 0 ? undefined : stop + 1);
+const alert = evidence.records[0]!;
+const end = samples.at(-1)!.s_m;
+const px = (distance: number) => 56 + (distance / end) * 776;
+const py = (speed: number) => 262 - speed * 0.74;
+const line = (field: 'reference_kmh' | 'speed_kmh') =>
+  samples
+    .map((point) => `${px(point.s_m).toFixed(1)},${py(point[field] ?? point.speed_kmh).toFixed(1)}`)
+    .join(' ');
+const label = es ? 'Distancia recorrida' : 'Distance along the lap';
+const play = es ? 'Reproducir' : 'Play';
+---
+<div class="race" data-race data-length={evidence.length_m} data-end={end} data-alert={alert.s_m}
+  data-samples={JSON.stringify(samples.map(p => [Math.round(p.s_m), p.speed_kmh, p.reference_kmh, Math.round((p.t_s - samples[0]!.t_s) * 1000)]))}>
+  <svg class="track" viewBox="-12 -12 478 334" role="img" aria-label={es ? 'Circuito de Baréin' : 'Bahrain circuit'}>
+    <path d={'M' + outline.join(' L') + 'Z'} stroke="var(--track)" fill="none" stroke-width="8" stroke-linejoin="round" />
+    <text x="220" y="270" text-anchor="middle" fill="currentColor" font-size="16" font-family="var(--font-code)" letter-spacing="2">Sakhir</text>
+    <pattern id="finish" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="white"/><path d="M0 0h6v6H0ZM6 6h6v6H6Z"/>
+    </pattern>
+    <rect x="162" y="294" width="36" height="18" fill="url(#finish)"/>
+    <circle data-car r="10" fill="var(--orange)" stroke="var(--bg)" stroke-width="1.5" />
+  </svg>
+  <div class="plot">
+    <div class="key"><span>km/h</span><span>{es ? 'Coche 16' : 'Car 16'}</span><span>{es ? 'Referencia' : 'Reference'}</span></div>
+    <svg viewBox="0 0 852 302" role="img" aria-label={es ? 'Velocidad de Leclerc frente a sus vueltas previas' : 'Leclerc’s speed compared with previous laps'}>
+      {[0,100,200,300].map(speed => <g>
+        <text x="42" y={py(speed)+6} text-anchor="end">{speed}</text>
+        <path d={`M56 ${py(speed)}h776`} stroke="var(--border-strong)" stroke-width=".8"/>
+      </g>)}
+      {[0,1,2,3,4].map(km => <text x={px(km*1000)} y="291" text-anchor="middle">{km} km</text>)}
+      <polyline points={line('speed_kmh')} fill="none" stroke="var(--orange)" stroke-width="3.3" stroke-linejoin="round"/>
+      <polyline points={line('reference_kmh')} fill="none" stroke="var(--fg-muted)" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <g fill="var(--fg-muted)" font-size="16">
+        <path d="M193 229l-6 -19M512 223l22 -13" stroke="currentColor" fill="none"/>
+        <text x="194" y="249" text-anchor="middle">{es ? 'Frenada' : 'Braking'}</text>
+        <text x="485" y="241" text-anchor="middle">{es ? 'Frenadas sucesivas' : 'Repeated braking dips'}</text>
+      </g>
+      <g data-cursor transform={`translate(${px(alert.s_m)} 0)`}>
+        <path d="M0 10V262" stroke="var(--orange)" stroke-width="2"/>
+        <circle cy={py(alert.speed_kmh)} r="5" fill="var(--orange)" />
+      </g>
+    </svg>
+  </div>
+  <div class="controls">
+    <button type="button" aria-label={play} data-play={play} data-pause={es ? 'Pausar' : 'Pause'}>▶</button>
+    <input type="range" min="0" max={Math.round(end)} value={Math.round(alert.s_m)} aria-label={label}/>
+  </div>
+</div>
+<style>
+  .race {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 0.45vw 3%;
+    align-items: center;
+  }
+  .plot {
+    font-size: clamp(15px, 1.29vw, 22px);
+  }
+  .plot svg {
+    fill: currentColor;
+    font-size: 19px;
+    width: 100%;
+  }
+  .key,
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+  }
+  .key {
+    padding-inline: 6% 2%;
+  }
+  .key span:first-child {
+    margin-right: auto;
+  }
+  .key span + span::before {
+    content: '';
+    display: inline-block;
+    width: 2em;
+    border-top: 3px solid var(--orange);
+    vertical-align: middle;
+    margin-right: 0.55em;
+  }
+  .key span + span:last-child::before {
+    border-top: 3px dashed var(--fg-muted);
+  }
+  .controls {
+    grid-column: 1/-1;
+  }
+  button {
+    padding: 0;
+    text-align: left;
+    width: 42px;
+    height: 44px;
+    color: var(--track);
+    font-size: 24px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    cursor: pointer;
+    appearance: none;
+    background: transparent;
+  }
+  input::-webkit-slider-runnable-track {
+    height: 4px;
+    background: linear-gradient(
+      to right,
+      var(--orange) var(--progress),
+      var(--border-strong) var(--progress)
+    );
+    border-radius: 4px;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-top: -7px;
+  }
+  input::-moz-range-track {
+    height: 4px;
+    background: var(--border-strong);
+  }
+  input::-moz-range-progress {
+    background: var(--orange);
+  }
+  input::-moz-range-thumb {
+    background: var(--orange);
+    border: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+  }
+  @media (max-width: 760px) {
+    .race {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .track {
+      width: 44%;
+      margin: auto;
+    }
+    .key {
+      font-size: 13px;
+      gap: 12px;
+    }
+    .plot svg {
+      font-size: 24px;
+    }
+    .plot g[font-size] {
+      font-size: 21px;
+    }
+  }
+</style>

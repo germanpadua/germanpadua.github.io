@@ -31,12 +31,12 @@ const VIEWPORTS = [
 
 /** Pairs that must never overlap, with the container they sit in. */
 const NO_OVERLAP = [
-  { label: 'terminal vs themes', a: '.nav__terminal', b: '.theme-switch' },
-  { label: 'themes vs language', a: '.theme-switch', b: '.nav__lang' },
-  { label: 'last nav link vs terminal', a: '.nav__links li:last-child a', b: '.nav__terminal' },
-  { label: 'nav brand vs links', container: '.nav__inner', a: '.nav__brand', b: '.nav__links' },
-  { label: 'nav links vs tools', container: '.nav__inner', a: '.nav__links', b: '.nav__tools' },
-  { label: 'nav brand vs tools', container: '.nav__inner', a: '.nav__brand', b: '.nav__tools' },
+  { label: 'terminal vs themes', a: '[data-terminal-open]', b: '.theme-switch' },
+  { label: 'themes vs language', a: '.theme-switch', b: '.langs' },
+  { label: 'last nav link vs terminal', a: '.mast nav a:last-child', b: '[data-terminal-open]' },
+  { label: 'nav brand vs links', container: '.mast', a: '.brand', b: '.mast nav' },
+  { label: 'nav links vs tools', container: '.mast', a: '.mast nav', b: '.langs' },
+  { label: 'nav brand vs tools', container: '.mast', a: '.brand', b: '.langs' },
 ];
 
 const failures = [];
@@ -91,8 +91,8 @@ async function geometry(page, viewport) {
 
 async function content(page, locale, label) {
   const stats = await page.evaluate(() => ({
-    plates: document.querySelectorAll('#projects .selected-project').length,
-    cards: document.querySelectorAll('#projects .other-projects li').length,
+    plates: document.querySelectorAll('#projects article').length,
+    cards: document.querySelectorAll('.studies article').length,
     highlights: document.querySelectorAll('#highlights .highlight').length,
     roles: document.querySelectorAll('#work .role').length,
     degrees: document.querySelectorAll('#education .degree').length,
@@ -103,14 +103,14 @@ async function content(page, locale, label) {
     softMetrics: document.querySelectorAll('.metric--soft').length,
   }));
 
-  check(stats.plates === 3, `${label}: 3 featured projects`, `got ${stats.plates}`);
-  check(stats.cards === 13, `${label}: 13 supporting projects`, `got ${stats.cards}`);
+  check(stats.plates === 4, `${label}: 4 featured projects`, `got ${stats.plates}`);
+  check(stats.cards === 6, `${label}: 6 project summaries`, `got ${stats.cards}`);
   check(stats.highlights === 3, `${label}: 3 highlight cards`, `got ${stats.highlights}`);
   check(stats.roles === 3, `${label}: 3 experience roles`, `got ${stats.roles}`);
   check(stats.degrees === 2, `${label}: 2 degrees`, `got ${stats.degrees}`);
   check(stats.credentials === 5, `${label}: 5 certifications and languages`, `got ${stats.credentials}`);
   check(stats.areas === 5, `${label}: 5 skill areas`, `got ${stats.areas}`);
-  check(stats.interests === 0, `${label}: no off-the-clock section`, `got ${stats.interests}`);
+  check(stats.interests === 5, `${label}: 5 interests`, `got ${stats.interests}`);
   check(stats.softMetrics === 0, `${label}: no decorative project metrics`, `got ${stats.softMetrics}`);
 }
 
@@ -160,7 +160,7 @@ async function main() {
     }
 
     const esPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await esPage.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    await esPage.goto(`${baseUrl}/es/`, { waitUntil: 'networkidle' });
     await content(esPage, 'es', 'es home');
 
     const enPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });

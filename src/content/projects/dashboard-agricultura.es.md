@@ -9,7 +9,7 @@ year: 2025
 order: 2
 status: shipped
 visibility: case-study
-featured: true
+featured: false
 confidentiality: Repositorio en privado mientras limpio datos de campo de un tercero. La memoria del TFM es pública.
 domains:
 - teledetección

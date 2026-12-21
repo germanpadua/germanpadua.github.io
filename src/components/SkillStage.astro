@@ -1,0 +1,54 @@
+---
+import SkillGraph from './islands/SkillGraph';
+import { useTranslations, type Locale } from '../i18n/ui';
+import '../styles/islands.css';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<div class="map__stage">
+  <SkillGraph
+    client:visible
+    dataUrl={`/data/${locale}/skills.json`}
+    labels={{
+      areas: t.graph.areas,
+      reset: t.graph.reset,
+      showAll: t.graph.showAll,
+      hint: t.graph.hint,
+      usedIn: t.graph.usedIn,
+      empty: t.graph.empty,
+      noMatches: t.graph.noMatches,
+      loading: t.graph.loading,
+      failed: t.graph.failed,
+      canvasLabel: t.graph.canvasLabel,
+      selected: t.graph.selected,
+      search: t.graph.search,
+      searchPlaceholder: t.graph.searchPlaceholder,
+      jumpTo: t.graph.jumpTo,
+      clear: t.graph.clear,
+      layers: t.graph.layers,
+      legend: t.graph.legend,
+      hud: t.graph.hud,
+      core: t.graph.core,
+      close: t.graph.close,
+      zoom: t.graph.zoom,
+      levelLabel: t.graph.levelLabel,
+      levelLabels: t.graph.level,
+      freshnessLabel: t.graph.freshnessLabel,
+      freshnessLabels: t.graph.freshness,
+      lastActivity: t.graph.lastActivity,
+      lastReviewed: t.graph.lastReviewed,
+      levelRule: t.graph.levelRule,
+      freshnessRule: t.graph.freshnessRule,
+      layerNames: t.graph.layerNames,
+    }}
+  />
+</div>
+<style>
+  .map__stage {
+    min-height: 26rem;
+  }
+</style>

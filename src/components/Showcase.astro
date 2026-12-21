@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import Race from './Race.astro';
+import ThesisExplorer from './islands/ThesisExplorer';
+import madrid from '../assets/madrid-panorama.webp';
+import historic from '../assets/projects/ortho-madrid-1956.jpg';
+import recent from '../assets/projects/ortho-madrid-2020.jpg';
+import { projectPath } from '../lib/content';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+const views = [
+  [
+    'telemetry-sentinel',
+    'Telemetry Sentinel',
+    es ? 'GP de Baréin 2023 · Charles Leclerc' : 'Bahrain GP 2023 · Charles Leclerc',
+  ],
+  ['tiny-madrid', 'Tiny Madrid', es ? 'Recorre Madrid' : 'Explore Madrid'],
+  ['ign-cli', 'ign-cli', es ? 'Madrid desde el aire · 1956–2020' : 'Madrid from above · 1956–2020'],
+  [
+    'pseudo-riemannian-gnn',
+    es ? 'Geometría y grafos' : 'Geometric Deep Learning',
+    es ? 'Un grafo, dos geometrías' : 'One graph, two geometries',
+  ],
+] as const;
+---
+<section id="projects" aria-label={es ? 'Proyectos destacados' : 'Selected projects'}>
+  {views.map(([slug, , title], index) => (
+    <article id={slug} hidden={index !== 0}>
+      <header>
+        <h2>{title}</h2>
+        <a href={projectPath(locale,slug)}>{es ? 'Ver estudio' : 'Read case study'} ↗</a>
+      </header>
+      {index === 0 && <Race locale={locale}/>}
+      {index === 1 && <>
+        <div class="pan" tabindex="0" role="region" aria-label={title}>
+          <Image src={madrid} alt={es ? 'Panorámica ilustrada de Madrid' : 'Illustrated Madrid panorama'} loading="lazy"/>
+        </div>
+        <p>{es ? 'Arrastra para recorrer la panorámica.' : 'Drag to pan across Madrid.'} <a href="https://tinymadrid.app/">{es ? 'Abrir mapa' : 'Open map'} ↗</a></p>
+      </>}
+      {index === 2 && <>
+        <div class="compare">
+          <Image src={recent} alt="PNOA 2020" loading="lazy"/>
+          <Image src={historic} alt="AMS 1956–1957" loading="lazy"/>
+          <input type="range" min="0" max="100" value="50" aria-label={title}/>
+        </div>
+        <p>AMS 1956–1957 · PNOA 2020 · CC BY 4.0 <a href="https://www.scne.es/">scne.es</a></p>
+      </>}
+      {index === 3 && <ThesisExplorer client:visible locale={locale} />}
+    </article>
+  ))}
+  <div class="choices" role="group" aria-label={es ? 'Cambiar proyecto' : 'Switch project'}>
+    {views.map(([slug,name],index) => <button aria-pressed={index===0} aria-controls={slug}>{name}</button>)}
+  </div>
+  <div class="reading">
+    <output id="speed" aria-live="off"></output>
+    <p>{es ? 'En las frenadas normales ambas curvas caen juntas. Cerca del km 4, Leclerc sigue perdiendo velocidad mientras la referencia de sus vueltas anteriores se recupera.' : 'Under normal braking, both lines dip together. Near 4 km, Leclerc keeps slowing down as the reference from his previous laps recovers.'}</p>
+  </div>
+</section>
+<script>
+  import '../lib/showcase';
+</script>
+<style>
+  article[hidden],
+  .reading[hidden] {
+    display: none;
+  }
+  header,
+  .choices,
+  .reading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  header {
+    margin-bottom: clamp(18px, 2.9vh, 46px);
+  }
+  h2 {
+    font-size: clamp(22px, 2.7vw, 46px);
+    letter-spacing: -0.05em;
+    font-weight: 700;
+  }
+  header a,
+  button {
+    font-size: clamp(16px, 1.58vw, 26px);
+    white-space: nowrap;
+    letter-spacing: -0.035em;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover,
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  section {
+    scroll-margin-top: 1rem;
+  }
+  .choices {
+    margin-top: clamp(8px, 1.3vh, 22px);
+    border-top: 1px solid var(--border-strong);
+  }
+  button {
+    font-weight: 500;
+    color: var(--fg-strong);
+    padding: 0.52em 0;
+    border-bottom: 3px solid transparent;
+  }
+  button[aria-pressed='true'] {
+    border-color: var(--orange);
+    font-weight: 700;
+  }
+  .reading {
+    margin-top: 2.5rem;
+    align-items: start;
+    gap: 5%;
+    font-size: clamp(16px, 1.4vw, 23px);
+  }
+  .reading p {
+    max-width: 62ch;
+  }
+  output {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pan,
+  .compare {
+    height: clamp(300px, 25vw, 470px);
+    position: relative;
+  }
+  .pan {
+    overflow: auto;
+    cursor: grab;
+    overscroll-behavior: contain;
+  }
+  .pan img {
+    max-width: none;
+    width: max(145%, 1200px);
+    pointer-events: none;
+  }
+  .compare {
+    max-width: 720px;
+    margin: auto;
+    --split: 50%;
+  }
+  .compare img,
+  .compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .compare img + img {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+  .compare::after {
+    content: '↔';
+    position: absolute;
+    left: var(--split);
+    background: var(--bg);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 6px;
+    pointer-events: none;
+    box-shadow: 0 0 0 1px var(--fg);
+  }
+  .compare input {
+    appearance: none;
+    cursor: ew-resize;
+    background: linear-gradient(
+      to right,
+      transparent calc(var(--split) - 1px),
+      white var(--split),
+      transparent calc(var(--split) + 2px)
+    );
+  }
+  .compare input::-webkit-slider-thumb {
+    appearance: none;
+  }
+  .pan + p,
+  .compare + p {
+    margin-top: 0.75rem;
+    font-size: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #projects:focus-within article:not([hidden]) {
+      animation: appear 0.24s ease-out;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0.4;
+        transform: translateY(4px);
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    header,
+    .reading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 12px;
+    }
+    button {
+      white-space: normal;
+      text-align: left;
+      min-height: 48px;
+    }
+    .reading {
+      margin-top: 1.5rem;
+    }
+  }
+</style>

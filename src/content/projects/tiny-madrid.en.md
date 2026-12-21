@@ -9,9 +9,11 @@ year: 2026
 order: 0
 status: shipped
 visibility: public
-featured: false
+featured: true
 domains: [Cartography, Model evaluation]
 stack: [Python, JavaScript, Clef, Cloudflare Workers, D1, R2]
+highlights:
+- I tested seven configurations. The selected one made the expected decision in 260 of 280 labelled cases.
 images:
 - file: tiny-madrid-after
   alt: Illustrated Christmas market in Puerta del Sol

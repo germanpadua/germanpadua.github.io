@@ -8,7 +8,7 @@ role: Design, implementation and operation
 period: August - October 2026
 year: 2026
 order: 9
-status: shipped
+status: in-progress
 visibility: case-study
 confidentiality: Private repository. The traces contain full prompts and responses, so the operation is deliberately closed.
 domains:

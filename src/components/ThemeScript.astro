@@ -29,9 +29,13 @@
 
 <script is:inline>
   (function () {
+    try {
+      if (location.pathname === '/' && localStorage.getItem('gp.lang') === 'es')
+        location.replace('/es/' + location.search + location.hash);
+    } catch {}
     var KEY = 'gp.theme';
-    var THEMES = ['tinta', 'atlas', 'phosphor', 'nebula'];
-    var DEFAULT_THEME = 'tinta';
+    var THEMES = ['tinta', 'atlas'];
+    var DEFAULT_THEME = 'atlas';
     var DARK_THEME = 'tinta';
     var root = document.documentElement;
     var query = window.matchMedia('(prefers-color-scheme: dark)');

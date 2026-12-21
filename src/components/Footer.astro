@@ -1,4 +1,5 @@
 ---
+import ThemeSwitch from './ThemeSwitch.astro';
 import { identity, useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -31,6 +32,8 @@ const elsewhere = [
         <p class="footer__brand">{identity.name}</p>
         <p class="footer__tagline">{t.hero.eyebrow}</p>
         <p class="footer__location">{identity.location[locale]}</p>
+        <ThemeSwitch />
+        <button data-terminal-open hidden aria-haspopup="dialog" aria-controls="terminal-mode">&gt;_ Terminal</button>
       </div>
 
       <nav class="footer__col" aria-label={t.footer.nav}>

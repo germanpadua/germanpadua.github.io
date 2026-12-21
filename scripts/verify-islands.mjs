@@ -160,7 +160,7 @@ async function checkSkillGraph(page, baseUrl, browser) {
 }
 
 async function checkTerminal(page, baseUrl) {
-  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/es/`, { waitUntil: 'networkidle' });
   await page.locator('[data-terminal-open]').click();
   check(await page.locator('#terminal-mode').evaluate(d => d.open), 'terminal: navigation opens the modal');
 
@@ -191,7 +191,7 @@ async function checkTerminal(page, baseUrl) {
 
   await type('projects');
   const projects = await output();
-  check(projects.includes('15 proyectos'), 'terminal: projects reports the count', (projects.match(/\d+ proyectos/) ?? [''])[0]);
+  check(projects.includes('17 proyectos'), 'terminal: projects reports the count', (projects.match(/\d+ proyectos/) ?? [''])[0]);
   check(projects.includes('telemetry-sentinel'), 'terminal: projects lists slugs');
 
   await type('project telemetry-sentinel');
@@ -221,16 +221,16 @@ async function checkTerminal(page, baseUrl) {
   check((await input.inputValue()).length > 0, 'terminal: arrow up recalls history', await input.inputValue());
 
   // The theme command must drive the real control, not set the attribute itself.
-  await type('theme phosphor');
+  await type('theme tinta');
   await page.waitForTimeout(250);
   const themeState = await page.evaluate(() => ({
     root: document.documentElement.getAttribute('data-theme'),
     checked: document.querySelector('[data-theme-switch] input:checked')?.value ?? null,
     stored: localStorage.getItem('gp.theme'),
   }));
-  check(themeState.root === 'phosphor', 'terminal: theme command switches the theme', themeState.root ?? 'null');
+  check(themeState.root === 'tinta', 'terminal: theme command switches the theme', themeState.root ?? 'null');
   check(
-    themeState.checked === 'phosphor' && themeState.stored === 'phosphor',
+    themeState.checked === 'tinta' && themeState.stored === 'tinta',
     'terminal: theme command goes through the real switch and persists',
     `checked=${themeState.checked} stored=${themeState.stored}`,
   );
@@ -248,6 +248,20 @@ async function checkTerminal(page, baseUrl) {
   check(await page.locator('[data-terminal-open]').evaluate(b => b === document.activeElement), 'terminal: focus returns to the opening button');
 }
 
+async function checkShowcase(page, baseUrl) {
+  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  const slider = page.locator('.race input');
+  const car = page.locator('[data-car]');
+  const start = await car.getAttribute('cx');
+  await slider.press('End');
+  check((await page.locator('#speed').innerText()).includes('· 0 km/h'), 'replay: final reading is stopped');
+  check(await car.getAttribute('cx') !== start, 'replay: the map follows the keyboard slider');
+  await page.locator('[aria-controls="ign-cli"]').click();
+  await page.locator('.compare input').press('ArrowRight');
+  check(await page.locator('.compare').evaluate(el => el.style.getPropertyValue('--split')) === '51%',
+    'imagery: the split follows the keyboard slider');
+}
+
 async function checkThesis(page, baseUrl) {
   await page.goto(`${baseUrl}/proyectos/pseudo-riemannian-gnn/`, { waitUntil: 'networkidle' });
   await page.locator('astro-island[component-url*="ThesisExplorer"]').scrollIntoViewIfNeeded();
@@ -259,7 +273,7 @@ async function checkThesis(page, baseUrl) {
 }
 
 async function checkGame(page, baseUrl, browser) {
-  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/es/lab/`, { waitUntil: 'networkidle' });
   await page.locator('.game__canvas').scrollIntoViewIfNeeded();
 
   const island = 'astro-island[component-url*="F1Game"]';
@@ -358,7 +372,7 @@ async function checkGame(page, baseUrl, browser) {
     isMobile: true,
   });
   const touchPage = await touchContext.newPage();
-  await touchPage.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  await touchPage.goto(`${baseUrl}/es/lab/`, { waitUntil: 'networkidle' });
   await touchPage.locator('.game__canvas').scrollIntoViewIfNeeded();
   await touchPage.waitForFunction(
     () => !document.querySelector('astro-island[component-url*="F1Game"]')?.hasAttribute('ssr'),
@@ -400,6 +414,7 @@ async function main() {
 
     await checkSkillGraph(page, baseUrl, browser);
     await checkTerminal(page, baseUrl);
+    await checkShowcase(page, baseUrl);
     await checkThesis(page, baseUrl);
     await checkGame(page, baseUrl, browser);
     check(errors.length === 0, 'islands: no console or page error', errors.slice(0, 3).join(' | '));
