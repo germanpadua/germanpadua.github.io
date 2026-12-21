@@ -6,6 +6,7 @@
    accent, one warm accent for secondary emphasis.
    ========================================================================== */
 
+:root:not([data-theme]),
 [data-theme="atlas"] {
   --poster: #323ab2;
   --bg: #faf9f6;

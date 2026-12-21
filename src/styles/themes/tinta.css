@@ -2,7 +2,6 @@
    TINTA — Precision Lab dark obsidian & telemetry amber (default site theme).
    ========================================================================== */
 
-:root:not([data-theme]),
 [data-theme="tinta"] {
   --bg: #070a0e;
   --bg-raised: #0e131b;

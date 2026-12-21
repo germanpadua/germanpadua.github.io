@@ -46,10 +46,10 @@ async function main() {
   const offsite = [];
 
   try {
-    // --- 1. system preference decides when nothing is stored ---------------
+    // --- 1. light by default regardless of system preference ---------------
     for (const [scheme, expected] of [
       ['light', 'atlas'],
-      ['dark', 'tinta'],
+      ['dark', 'atlas'],
     ]) {
       const context = await browser.newContext({ colorScheme: scheme });
       const page = await context.newPage();
@@ -79,7 +79,7 @@ async function main() {
       check(`${scheme}: theme-color follows the theme`, initial.themeColor, swatch);
 
       // --- 2. an explicit choice wins over the system ---------------------
-      const chosenTheme = expected === 'atlas' ? 'tinta' : 'atlas';
+      const chosenTheme = 'tinta';
       await page.click(`[data-theme-switch] input[value="${chosenTheme}"]`);
       await page.waitForTimeout(120);
       const chosen = await snapshot(page);

@@ -252,10 +252,13 @@ async function checkShowcase(page, baseUrl) {
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
   const slider = page.locator('.race input');
   const car = page.locator('[data-car]');
-  const start = await car.getAttribute('cx');
+  await slider.press('Home');
+  const start = Number(await car.getAttribute('cx'));
+  await slider.press('PageUp');
+  check(Number(await car.getAttribute('cx')) < start, 'replay: car travels left from the line towards turn one');
   await slider.press('End');
   check((await page.locator('#speed').innerText()).includes('· 0 km/h'), 'replay: final reading is stopped');
-  check(await car.getAttribute('cx') !== start, 'replay: the map follows the keyboard slider');
+  check(Number(await car.getAttribute('cx')) !== start, 'replay: the map follows the keyboard slider');
   await page.locator('[aria-controls="ign-cli"]').click();
   await page.locator('.compare input').press('ArrowRight');
   check(await page.locator('.compare').evaluate(el => el.style.getPropertyValue('--split')) === '51%',

@@ -52,7 +52,6 @@ export interface TerminalContent {
   experience: { title: string; organisation: string; period: string; summary: string }[];
   education: { title: string; institution: string; period: string; grade?: string }[];
   highlights: { title: string; issuer: string; period: string; headline?: string }[];
-  interests: { group: string; items: string[] }[];
   skills: { id: string; label: string; area: string; weight: number; note: string }[];
   areas: { id: string; label: string }[];
   paths: { projects: string; skills: string; work: string; education: string; contact: string; playground: string; map: string };
@@ -336,21 +335,6 @@ export const COMMANDS: Command[] = [
         })),
       ],
       action: { kind: 'scroll', selector: '#highlights' },
-    }),
-  },
-  {
-    name: 'interests',
-    aliases: ['fuera', 'off-clock'],
-    summary: { es: 'lo que hago fuera del trabajo', en: 'what I do off the clock' },
-    run: (_args, ctx) => ({
-      lines: [
-        { text: t(ctx.locale, 'Fuera del reloj', 'Off the clock'), tone: 'heading' },
-        ...ctx.content.interests.flatMap((group) => [
-          { text: group.group, tone: 'accent' as Tone },
-          { text: group.items.join('  ·  ') },
-        ]),
-      ],
-      action: { kind: 'scroll', selector: '#off-clock' },
     }),
   },
   {

@@ -4,8 +4,21 @@ import track from '../assets/data/sakhir.json';
 
 const { locale } = Astro.props;
 const es = locale === 'es';
-// The replay samples the centreline at 25 m intervals from the start line.
-const outline = track.map(([x, y]) => [((y! + 3472) / 26).toFixed(2), ((7467 - x!) / 26).toFixed(2)]);
+// Match the 92° rotation in Telemetry Sentinel's 2023 Bahrain replay.
+// Only the vertical axis changes sign when converting to SVG coordinates.
+const angle = 92 * Math.PI / 180;
+const rotated = track.map(([x, y]) => ({
+  x: x! * Math.cos(angle) - y! * Math.sin(angle),
+  y: -x! * Math.sin(angle) - y! * Math.cos(angle),
+}));
+const left = Math.min(...rotated.map(point => point.x));
+const top = Math.min(...rotated.map(point => point.y));
+const scale = 454 / (Math.max(...rotated.map(point => point.x)) - left);
+const outline = rotated.map(point => [
+  ((point.x - left) * scale).toFixed(2),
+  ((point.y - top) * scale).toFixed(2),
+]);
+const [startX, startY] = outline[0]!;
 const stop = evidence.trace.findIndex((point) => point.speed_kmh === 0);
 const samples = evidence.trace.slice(0, stop < 0 ? undefined : stop + 1);
 const alert = evidence.records[0]!;
@@ -27,7 +40,8 @@ const play = es ? 'Reproducir' : 'Play';
     <pattern id="finish" width="12" height="12" patternUnits="userSpaceOnUse">
       <rect width="12" height="12" fill="white"/><path d="M0 0h6v6H0ZM6 6h6v6H6Z"/>
     </pattern>
-    <rect x="162" y="294" width="36" height="18" fill="url(#finish)"/>
+    <rect x={Number(startX) - 18} y={Number(startY) - 9} width="36" height="18" fill="url(#finish)"/>
+    <path d="M140 283h-34m10 -7 -10 7 10 7" fill="none" stroke="var(--track)" stroke-width="3" />
     <circle data-car r="10" fill="var(--orange)" stroke="var(--bg)" stroke-width="1.5" />
   </svg>
   <div class="plot">

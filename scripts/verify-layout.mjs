@@ -98,7 +98,7 @@ async function content(page, locale, label) {
     degrees: document.querySelectorAll('#education .degree').length,
     credentials: document.querySelectorAll('#education .credential').length,
     areas: document.querySelectorAll('#skills .area').length,
-    interests: document.querySelectorAll('#off-clock .interest').length,
+    interests: document.querySelectorAll('#off-clock').length,
     // A metric marked as a goal must not render with the "is a result" styling.
     softMetrics: document.querySelectorAll('.metric--soft').length,
   }));
@@ -110,7 +110,7 @@ async function content(page, locale, label) {
   check(stats.degrees === 2, `${label}: 2 degrees`, `got ${stats.degrees}`);
   check(stats.credentials === 5, `${label}: 5 certifications and languages`, `got ${stats.credentials}`);
   check(stats.areas === 5, `${label}: 5 skill areas`, `got ${stats.areas}`);
-  check(stats.interests === 5, `${label}: 5 interests`, `got ${stats.interests}`);
+  check(stats.interests === 0, `${label}: off-clock section omitted`, `got ${stats.interests}`);
   check(stats.softMetrics === 0, `${label}: no decorative project metrics`, `got ${stats.softMetrics}`);
 }
 

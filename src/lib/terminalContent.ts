@@ -11,7 +11,6 @@ import {
   getExperience,
   getHighlights,
   getProjects,
-  getSite,
   getSkillGraph,
   projectPath,
   projectsIndexPath,
@@ -22,13 +21,12 @@ import { identity, themeIds, type Locale } from '../i18n/ui';
 import type { TerminalContent } from '../components/islands/terminal/commands';
 
 export async function buildTerminalContent(locale: Locale): Promise<TerminalContent> {
-  const [projects, experience, education, highlights, graph, site] = await Promise.all([
+  const [projects, experience, education, highlights, graph] = await Promise.all([
     getProjects(locale),
     getExperience(locale),
     getEducation(locale),
     getHighlights(locale),
     getSkillGraph(),
-    getSite(locale),
   ]);
 
   return {
@@ -78,7 +76,6 @@ export async function buildTerminalContent(locale: Locale): Promise<TerminalCont
       period: entry.data.period,
       ...(entry.data.headline ? { headline: entry.data.headline.value } : {}),
     })),
-    interests: site.interests.map((group) => ({ group: group.group, items: [...group.items] })),
     skills: graph.nodes.map((node) => ({
       id: node.id,
       label: node.label,
